@@ -18,10 +18,12 @@
 //
 // How it works (made for the Adept / normal difficulty):
 //  1) The game's own difficulty settings (game settings) are set at startup:
-//       fDiffMultHPToPCN = BaseIncomingMult  -> damage the player RECEIVES, from every source
-//                                               (melee, arrows, spells, dragon breath)
-//       fDiffMultHPByPCN = OutgoingMult      -> damage the player DEALS, from every source
-//  2) A hook on the player's HandleHealthDamage adjusts physical hits per enemy type:
+//       fDiffMultHPToPCN = BaseIncomingMult  -> base for the damage the player RECEIVES. It applies to
+//                                               everything, including damage with no attacker (traps, environment)
+//       fDiffMultHPByPCN = OutgoingMult      -> damage the player DEALS, from every source (spells included)
+//  2) A hook on the player's HandleHealthDamage adjusts every hit that HAS an attacker, per enemy type:
+//       melee, arrows, claws, bites AND spells / dragon breath (dragon breath was seen going through this
+//       same function, with the dragon as the attacker; direct-damage spells are expected to do the same).
 //       finalMult = TypeMult / BaseIncomingMult   (so the final result is TypeMult)
 
 #include "pch.h"
@@ -91,8 +93,8 @@ namespace
     {
         g_cfg.categories = {
             { "Dragon", { "ActorTypeDragon" }, 2.0f },
-            { "Large", { "ActorTypeGiant", "ActorTypeTroll" }, 1.75f },
-            { "DaedraAndAutomata", { "ActorTypeDaedra", "ActorTypeDwarven" }, 2.0f },
+            { "Large", { "ActorTypeGiant", "ActorTypeTroll" }, 2.0f },
+            { "DaedraAndAutomata", { "ActorTypeDaedra", "ActorTypeDwarven" }, 2.5f },
             { "Humanoid", { "ActorTypeNPC", "ActorTypeUndead" }, 2.75f },
             { "Animal", { "ActorTypeAnimal" }, 1.5f },
         };
@@ -111,17 +113,20 @@ namespace
                "; 1 = writes every hit (attacker, category, damage) to SoulsCombatBalance.log, to help tuning\n"
                "bEnableDebugLog=0\n"
                "\n"
-               "; Damage the player RECEIVES, from ALL sources (melee, arrows, spells, dragon breath).\n"
-               "; Set into the game setting fDiffMultHPToPCN. Spells and breath use only this value.\n"
+               "; Base for the damage the player RECEIVES (game setting fDiffMultHPToPCN).\n"
+               "; It applies to everything, including damage with no attacker (traps, environment).\n"
+               "; Attacks that have an attacker (weapons, arrows, spells, dragon breath) are then adjusted\n"
+               "; to the per-type value of the categories below.\n"
                "fBaseIncomingMult=2.0\n"
                "; Damage the player DEALS, from ALL sources (including spells). Game setting fDiffMultHPByPCN.\n"
                "fOutgoingMult=0.75\n"
-               "; Physical damage from enemies that match no category below\n"
+               "; Final multiplier for attackers that match no category below\n"
                "fDefaultIncomingMult=1.0\n"
                "\n"
                "; Categories are checked from top to bottom; the first one that matches wins.\n"
                "; Keywords = comma separated actor keywords (the creature's race or base keywords).\n"
-               "; fIncomingMult = FINAL multiplier for physical hits (melee, claws, bites, arrows) from that type.\n"
+               "; fIncomingMult = FINAL multiplier for everything that attacker does to you\n"
+               ";   (weapons, claws, bites, arrows, spells, dragon breath).\n"
                "; You can add more [Category.Name] sections or reorder them.\n";
         for (const auto& c : g_cfg.categories) {
             out << "\n[Category." << c.name << "]\nKeywords=";
