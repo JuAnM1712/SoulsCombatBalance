@@ -366,9 +366,6 @@ namespace
 
     RE::BGSKeyword* ResolveKeywordForm(const std::string& a_edid)
     {
-        if (auto* kw = RE::TESForm::LookupByEditorID<RE::BGSKeyword>(a_edid)) {
-            return kw;
-        }
         auto* handler = RE::TESDataHandler::GetSingleton();
         if (!handler) {
             return nullptr;
@@ -381,6 +378,12 @@ namespace
         if (low == "actortypeanimal")   return handler->LookupForm<RE::BGSKeyword>(0x13798, "Skyrim.esm");
         if (low == "actortypedwarven")  return handler->LookupForm<RE::BGSKeyword>(0x1397A, "Skyrim.esm");
         if (low == "actortypedragon")   return handler->LookupForm<RE::BGSKeyword>(0x35D59, "Skyrim.esm");
+
+        for (auto* kw : handler->GetFormArray<RE::BGSKeyword>()) {
+            if (kw && Lower(kw->GetFormEditorID()) == low) {
+                return kw;
+            }
+        }
         return nullptr;
     }
 
