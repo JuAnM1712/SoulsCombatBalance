@@ -42,14 +42,13 @@ namespace
 
     struct Category
     {
-        std::string                  name;
-        std::vector<std::string>     keywords;     // actor keywords (editor IDs)
-        std::vector<RE::BGSKeyword*> keywordPtrs;  // keywords resolved at data load
-        std::vector<std::string>     names;        // actor names, lowercase, exact match
-        std::vector<std::string>     races;        // "Plugin.esp|0xFormID" of a race
-        std::vector<RE::FormID>      raceIDs;      // races resolved at data load
-        float                        incoming{ 1.0f };   // final multiplier for damage the player receives
-        float                        outgoing{ -1.0f };  // final multiplier for damage the player deals (<0 = use global)
+        std::string              name;
+        std::vector<std::string> keywords;  // actor keywords (editor IDs)
+        std::vector<std::string> names;     // actor names, lowercase, exact match
+        std::vector<std::string> races;     // "Plugin.esp|0xFormID" of a race
+        std::vector<RE::FormID>  raceIDs;   // races resolved at data load
+        float                    incoming{ 1.0f };   // final multiplier for damage the player receives
+        float                    outgoing{ -1.0f };  // final multiplier for damage the player deals (<0 = use global)
     };
 
     struct Config
@@ -155,7 +154,7 @@ namespace
         };
 
         add("Dragon", { "ActorTypeDragon" }, {}, {}, 2.0f);
-        add("Large", {}, {}, { "Skyrim.esm|0x131F5", "Skyrim.esm|0x1320A", "Skyrim.esm|0x1320B" }, 2.0f);
+        add("Large", { "ActorTypeGiant", "ActorTypeTroll" }, {}, { "Skyrim.esm|0x131F5", "Skyrim.esm|0x1320A", "Skyrim.esm|0x1320B" }, 2.0f);
         add("Werebeasts", {}, { "werewolf", "werebear" }, { "Skyrim.esm|0xCDD84", "Dragonborn.esm|0x1E17B" }, 2.0f);
         add("LargeBeasts", {}, { "bear", "cave bear", "snow bear", "sabre cat", "snowy sabre cat" },
             { "Skyrim.esm|0x131E7", "Skyrim.esm|0x131E8", "Skyrim.esm|0x131E9", "Skyrim.esm|0x13200", "Skyrim.esm|0x13201" }, 1.75f);
@@ -186,11 +185,14 @@ namespace
                "\n"
                "; Categories are checked from top to bottom; the first one that matches wins.\n"
                "; A category matches an actor if ANY of these is true:\n"
-               ";   Keywords = comma separated actor keywords\n"
-               ";   Names    = comma separated actor names (case-insensitive)\n"
-               ";   Races    = comma separated races as Plugin.esp|0xFormID\n"
-               "; fIncomingMult = FINAL multiplier for everything that attacker does to you.\n"
-               "; fOutgoingMult (optional) = FINAL multiplier for the damage YOU deal to that type of enemy.\n";
+               ";   Keywords = comma separated actor keywords (the creature's race or base keywords)\n"
+               ";   Names    = comma separated actor names, exactly as shown in the log (case does not matter)\n"
+               ";   Races    = comma separated races as Plugin.esp|0xFormID (the log prints the race like this)\n"
+               "; fIncomingMult = FINAL multiplier for everything that attacker does to you\n"
+               ";   (weapons, claws, bites, arrows, spells, dragon breath).\n"
+               "; fOutgoingMult (optional) = FINAL multiplier for the damage YOU deal to that type of enemy.\n"
+               ";   If omitted, the global fOutgoingMult above is used.\n"
+               "; You can add more [Category.Name] sections or reorder them.\n";
         for (const auto& c : g_cfg.categories) {
             out << "\n[Category." << c.name << "]\n";
             if (!c.keywords.empty()) out << "Keywords=" << JoinList(c.keywords) << "\n";
@@ -364,30 +366,7 @@ namespace
         return std::string(file ? std::string(file->GetFilename()) : "?") + buf;
     }
 
-    RE::BGSKeyword* ResolveKeywordForm(const std::string& a_edid)
-    {
-        auto* handler = RE::TESDataHandler::GetSingleton();
-        if (!handler) {
-            return nullptr;
-        }
-        const auto low = Lower(a_edid);
-        if (low == "actortypenpc")      return handler->LookupForm<RE::BGSKeyword>(0x13794, "Skyrim.esm");
-        if (low == "actortypecreature") return handler->LookupForm<RE::BGSKeyword>(0x13795, "Skyrim.esm");
-        if (low == "actortypeundead")   return handler->LookupForm<RE::BGSKeyword>(0x13796, "Skyrim.esm");
-        if (low == "actortypedaedra")   return handler->LookupForm<RE::BGSKeyword>(0x13797, "Skyrim.esm");
-        if (low == "actortypeanimal")   return handler->LookupForm<RE::BGSKeyword>(0x13798, "Skyrim.esm");
-        if (low == "actortypedwarven")  return handler->LookupForm<RE::BGSKeyword>(0x1397A, "Skyrim.esm");
-        if (low == "actortypedragon")   return handler->LookupForm<RE::BGSKeyword>(0x35D59, "Skyrim.esm");
-
-        for (auto* kw : handler->GetFormArray<RE::BGSKeyword>()) {
-            if (kw && Lower(kw->GetFormEditorID()) == low) {
-                return kw;
-            }
-        }
-        return nullptr;
-    }
-
-    void ResolveForms()
+    void ResolveRaces()
     {
         auto* handler = RE::TESDataHandler::GetSingleton();
         if (!handler) {
@@ -413,28 +392,17 @@ namespace
                     spdlog::warn("[{}] invalid race entry '{}'", c.name, entry);
                 }
             }
-
-            c.keywordPtrs.clear();
-            for (const auto& kwStr : c.keywords) {
-                if (auto* kw = ResolveKeywordForm(kwStr)) {
-                    c.keywordPtrs.push_back(kw);
-                } else {
-                    spdlog::warn("[{}] keyword '{}' not found", c.name, kwStr);
-                }
-            }
         }
     }
 
-    bool HasAnyKeyword(RE::Actor* a_actor, const Category& a_cat)
+    bool HasAnyKeyword(RE::Actor* a_actor, const std::vector<std::string>& a_keywords)
     {
         const auto* race = a_actor->GetRace();
-        for (auto* kw : a_cat.keywordPtrs) {
-            if (kw && (a_actor->HasKeyword(kw) || (race && race->HasKeyword(kw)))) {
+        for (const auto& kw : a_keywords) {
+            if (a_actor->HasKeywordByEditorID(kw)) {
                 return true;
             }
-        }
-        for (const auto& kwStr : a_cat.keywords) {
-            if (a_actor->HasKeywordByEditorID(kwStr) || (race && race->HasKeywordString(kwStr))) {
+            if (race && race->HasKeywordString(kw)) {
                 return true;
             }
         }
@@ -451,7 +419,7 @@ namespace
         const std::string name = rawName ? Lower(rawName) : std::string();
 
         for (const auto& c : g_cfg.categories) {
-            if (!c.keywords.empty() && HasAnyKeyword(a_actor, c)) {
+            if (!c.keywords.empty() && HasAnyKeyword(a_actor, c.keywords)) {
                 return &c;
             }
             if (race && std::find(c.raceIDs.begin(), c.raceIDs.end(), race->GetFormID()) != c.raceIDs.end()) {
@@ -572,32 +540,32 @@ namespace
         auto* collection = RE::GameSettingCollection::GetSingleton();
         auto* setting = collection ? collection->GetSetting(a_name) : nullptr;
         if (!setting) {
+            spdlog::warn("game setting {} not found", a_name);
             return;
         }
         const float old = setting->GetFloat();
         if (a_warnIfChanged && std::fabs(old - 1.0f) > 0.001f) {
-            spdlog::warn("{} was {} before this mod: another mod may also change it", a_name, old);
+            spdlog::warn("{} was {} before this mod (vanilla Adept is 1.0): another mod may also change it", a_name, old);
         }
         setting->data.f = a_value;
+        spdlog::info("{}: {} -> {}", a_name, old, a_value);
     }
 
     void ApplyGameSettings(bool a_warnIfChanged)
     {
-        constexpr const char* kToPC[] = {
-            "fDiffMultHPToPCVE", "fDiffMultHPToPCE", "fDiffMultHPToPCN",
-            "fDiffMultHPToPCH", "fDiffMultHPToPCVH", "fDiffMultHPToPCL"
-        };
-        constexpr const char* kByPC[] = {
-            "fDiffMultHPByPCVE", "fDiffMultHPByPCE", "fDiffMultHPByPCN",
-            "fDiffMultHPByPCH", "fDiffMultHPByPCVH", "fDiffMultHPByPCL"
-        };
-        for (const char* name : kToPC) {
-            SetGameSetting(name, g_cfg.baseIncoming, a_warnIfChanged && std::string(name) == "fDiffMultHPToPCN");
-        }
-        for (const char* name : kByPC) {
-            SetGameSetting(name, g_cfg.outgoing, a_warnIfChanged && std::string(name) == "fDiffMultHPByPCN");
-        }
-        spdlog::info("difficulty game settings applied: incoming={} outgoing={}", g_cfg.baseIncoming, g_cfg.outgoing);
+        SetGameSetting("fDiffMultHPToPCVE", g_cfg.baseIncoming, false);
+        SetGameSetting("fDiffMultHPToPCE", g_cfg.baseIncoming, false);
+        SetGameSetting("fDiffMultHPToPCN", g_cfg.baseIncoming, a_warnIfChanged);
+        SetGameSetting("fDiffMultHPToPCH", g_cfg.baseIncoming, false);
+        SetGameSetting("fDiffMultHPToPCVH", g_cfg.baseIncoming, false);
+        SetGameSetting("fDiffMultHPToPCL", g_cfg.baseIncoming, false);
+
+        SetGameSetting("fDiffMultHPByPCVE", g_cfg.outgoing, false);
+        SetGameSetting("fDiffMultHPByPCE", g_cfg.outgoing, false);
+        SetGameSetting("fDiffMultHPByPCN", g_cfg.outgoing, a_warnIfChanged);
+        SetGameSetting("fDiffMultHPByPCH", g_cfg.outgoing, false);
+        SetGameSetting("fDiffMultHPByPCVH", g_cfg.outgoing, false);
+        SetGameSetting("fDiffMultHPByPCL", g_cfg.outgoing, false);
     }
 
     // ------------------------------------------------------------------ SKSE Menu Framework page (optional)
@@ -678,7 +646,7 @@ namespace
     void OnMessage(SKSE::MessagingInterface::Message* a_msg)
     {
         if (a_msg->type == SKSE::MessagingInterface::kDataLoaded && g_cfg.enabled) {
-            ResolveForms();
+            ResolveRaces();
             ApplyGameSettings(true);
         }
     }
