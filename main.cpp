@@ -16,13 +16,18 @@
 //
 // Built with CommonLibSSE-NG (GPL-3.0-or-later) and the SKSE Menu Framework
 // header (MIT). See THIRD_PARTY_NOTICES.txt.
+//
+// How it works (made for the Adept / normal difficulty):
+//  1) The game's own difficulty settings are set at startup.
+//  2) PlayerDamageHook scales damage received from an attacker.
+//  3) NpcDamageHook scales damage dealt by the player to configured categories.
+//  4) Enemies are matched by keywords, actor names or races (first match wins).
 
 #include "pch.h"
 
 #include <spdlog/sinks/basic_file_sink.h>
 
 #include <algorithm>
-#include <atomic>
 #include <cctype>
 #include <chrono>
 #include <cmath>
@@ -42,22 +47,22 @@ namespace
 
     struct Category
     {
-        std::string              name;
-        std::vector<std::string> keywords;  // actor keywords (editor IDs)
-        std::vector<std::string> names;     // actor names, lowercase, exact match
-        std::vector<std::string> races;     // "Plugin.esp|0xFormID" of a race
-        std::vector<RE::FormID>  raceIDs;   // races resolved at data load
-        float                    incoming{ 1.0f };   // final multiplier for damage the player receives
-        float                    outgoing{ -1.0f };  // final multiplier for damage the player deals (<0 = use global)
+        std::string name;
+        std::vector<std::string> keywords;
+        std::vector<std::string> names;
+        std::vector<std::string> races;
+        std::vector<RE::FormID> raceIDs;
+        float incoming{ 1.0f };
+        float outgoing{ -1.0f };
     };
 
     struct Config
     {
-        bool                  enabled = true;
-        bool                  debugLog = false;
-        float                 baseIncoming = 2.0f;     // applied to fDiffMultHPToPC*
-        float                 outgoing = 0.75f;        // applied to fDiffMultHPByPC*
-        float                 defaultIncoming = 1.5f;  // attackers that match no category
+        bool enabled = true;
+        bool debugLog = false;
+        float baseIncoming = 2.0f;
+        float outgoing = 0.75f;
+        float defaultIncoming = 1.5f;
         std::vector<Category> categories;
     };
 
@@ -77,41 +82,42 @@ namespace
         spdlog::flush_on(spdlog::level::info);
     }
 
-    // ------------------------------------------------------------------ text helpers
     std::string Trim(std::string s)
     {
         const char* ws = " \t\r\n";
-        const auto  first = s.find_first_not_of(ws);
+        const auto first = s.find_first_not_of(ws);
         if (first == std::string::npos) {
             return {};
         }
-        s.erase(0, first);
-        s.erase(s.find_last_not_of(ws) + 1);
-        return s;
+        const auto last = s.find_last_not_of(ws);
+        return s.substr(first, last - first + 1);
     }
 
     std::string Lower(std::string s)
     {
-        std::transform(s.begin(), s.end(), s.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+        std::transform(s.begin(), s.end(), s.begin(),
+            [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
         return s;
     }
 
     std::vector<std::string> SplitList(const std::string& v)
     {
         std::vector<std::string> out;
-        std::string              cur;
+        std::string cur;
         for (char ch : v) {
             if (ch == ',') {
-                if (!Trim(cur).empty()) {
-                    out.push_back(Trim(cur));
+                auto item = Trim(cur);
+                if (!item.empty()) {
+                    out.push_back(std::move(item));
                 }
                 cur.clear();
             } else {
                 cur += ch;
             }
         }
-        if (!Trim(cur).empty()) {
-            out.push_back(Trim(cur));
+        auto item = Trim(cur);
+        if (!item.empty()) {
+            out.push_back(std::move(item));
         }
         return out;
     }
@@ -139,28 +145,25 @@ namespace
         return buf;
     }
 
-    // ------------------------------------------------------------------ default config + .ini
     void SetDefaultCategories()
     {
         g_cfg.categories.clear();
-        auto add = [](const char* name, std::vector<std::string> kw, std::vector<std::string> names, std::vector<std::string> races, float mult) {
+        auto add = [](const char* name, std::vector<std::string> kw,
+                       std::vector<std::string> names, float mult) {
             Category c;
             c.name = name;
             c.keywords = std::move(kw);
             c.names = std::move(names);
-            c.races = std::move(races);
             c.incoming = mult;
             g_cfg.categories.push_back(std::move(c));
         };
-
-        add("Dragon", { "ActorTypeDragon" }, {}, {}, 2.0f);
-        add("Large", { "ActorTypeGiant", "ActorTypeTroll" }, {}, { "Skyrim.esm|0x131F5", "Skyrim.esm|0x1320A", "Skyrim.esm|0x1320B" }, 2.0f);
-        add("Werebeasts", {}, { "werewolf", "werebear" }, { "Skyrim.esm|0xCDD84", "Dragonborn.esm|0x1E17B" }, 2.0f);
-        add("LargeBeasts", {}, { "bear", "cave bear", "snow bear", "sabre cat", "snowy sabre cat" },
-            { "Skyrim.esm|0x131E7", "Skyrim.esm|0x131E8", "Skyrim.esm|0x131E9", "Skyrim.esm|0x13200", "Skyrim.esm|0x13201" }, 1.75f);
-        add("DaedraAndAutomata", { "ActorTypeDaedra", "ActorTypeDwarven" }, {}, {}, 2.5f);
-        add("Humanoid", { "ActorTypeNPC", "ActorTypeUndead" }, {}, {}, 2.75f);
-        add("Animal", { "ActorTypeAnimal" }, {}, {}, 1.5f);
+        add("Dragon", { "ActorTypeDragon" }, {}, 2.0f);
+        add("Large", { "ActorTypeGiant", "ActorTypeTroll" }, {}, 2.0f);
+        add("Werebeasts", {}, { "werewolf", "werebear" }, 2.0f);
+        add("LargeBeasts", {}, { "bear", "cave bear", "snow bear", "sabre cat", "snowy sabre cat" }, 1.75f);
+        add("DaedraAndAutomata", { "ActorTypeDaedra", "ActorTypeDwarven" }, {}, 2.5f);
+        add("Humanoid", { "ActorTypeNPC", "ActorTypeUndead" }, {}, 2.75f);
+        add("Animal", { "ActorTypeAnimal" }, {}, 1.5f);
     }
 
     void WriteDefaultIni()
@@ -168,52 +171,41 @@ namespace
         std::filesystem::create_directories(std::filesystem::path(kIniPath).parent_path());
         std::ofstream out(kIniPath, std::ios::trunc);
         out << "; SoulsCombatBalance - settings (auto-generated on first run)\n"
+               "; Made for the normal difficulty (Adept).\n"
                "; You can also change the main values in-game with the SKSE Menu Framework (optional mod).\n"
                "\n"
                "[General]\n"
                "bEnableMod=1\n"
-               "; 1 = writes hits (attacker, race, category, damage) to SoulsCombatBalance.log, to help tuning.\n"
                "bEnableDebugLog=0\n"
-               "\n"
-               "; Base for the damage the player RECEIVES (difficulty game settings).\n"
-               "; Attacks that have an attacker are then adjusted to the per-type value below.\n"
-               "fBaseIncomingMult=2.00\n"
-               "; Damage the player DEALS, from ALL sources (including spells).\n"
+               "fBaseIncomingMult=2.0\n"
                "fOutgoingMult=0.75\n"
-               "; Final multiplier for attackers that match no category below\n"
-               "fDefaultIncomingMult=1.50\n"
+               "fDefaultIncomingMult=1.5\n"
                "\n"
-               "; Categories are checked from top to bottom; the first one that matches wins.\n"
-               "; A category matches an actor if ANY of these is true:\n"
-               ";   Keywords = comma separated actor keywords (the creature's race or base keywords)\n"
-               ";   Names    = comma separated actor names, exactly as shown in the log (case does not matter)\n"
-               ";   Races    = comma separated races as Plugin.esp|0xFormID (the log prints the race like this)\n"
-               "; fIncomingMult = FINAL multiplier for everything that attacker does to you\n"
-               ";   (weapons, claws, bites, arrows, spells, dragon breath).\n"
-               "; fOutgoingMult (optional) = FINAL multiplier for the damage YOU deal to that type of enemy.\n"
-               ";   If omitted, the global fOutgoingMult above is used.\n"
-               "; You can add more [Category.Name] sections or reorder them.\n";
+               "; Categories are checked from top to bottom; first match wins.\n"
+               "; Keywords, Names and Races are comma-separated.\n"
+               "; Races use Plugin.esp|0xFormID.\n"
+               "; fIncomingMult is the final incoming damage multiplier.\n"
+               "; fOutgoingMult is optional and overrides the global outgoing multiplier.\n";
         for (const auto& c : g_cfg.categories) {
             out << "\n[Category." << c.name << "]\n";
             if (!c.keywords.empty()) out << "Keywords=" << JoinList(c.keywords) << "\n";
             if (!c.names.empty()) out << "Names=" << JoinList(c.names) << "\n";
             if (!c.races.empty()) out << "Races=" << JoinList(c.races) << "\n";
             out << "fIncomingMult=" << FormatFloat(c.incoming) << "\n";
-            if (c.outgoing >= 0.0f) out << "fOutgoingMult=" << FormatFloat(c.outgoing) << "\n";
         }
     }
 
     struct Section
     {
-        std::string                                      name;
+        std::string name;
         std::vector<std::pair<std::string, std::string>> kv;
     };
 
     std::vector<Section> ParseIni(const char* path)
     {
         std::vector<Section> sections;
-        std::ifstream        file(path);
-        std::string          line;
+        std::ifstream file(path);
+        std::string line;
         while (std::getline(file, line)) {
             line = Trim(line);
             if (line.empty() || line[0] == ';' || line[0] == '#') {
@@ -221,24 +213,28 @@ namespace
             }
             if (line[0] == '[') {
                 const auto end = line.find(']');
-                sections.push_back({ Trim(line.substr(1, end == std::string::npos ? std::string::npos : end - 1)), {} });
+                sections.push_back({
+                    Trim(line.substr(1, end == std::string::npos ? std::string::npos : end - 1)), {}
+                });
                 continue;
             }
             const auto eq = line.find('=');
             if (eq == std::string::npos || sections.empty()) {
                 continue;
             }
-            sections.back().kv.emplace_back(Lower(Trim(line.substr(0, eq))), Trim(line.substr(eq + 1)));
+            sections.back().kv.emplace_back(
+                Lower(Trim(line.substr(0, eq))), Trim(line.substr(eq + 1)));
         }
         return sections;
     }
 
-    void UpdateIniValue(const std::string& a_section, const std::string& a_key, const std::string& a_value)
+    void UpdateIniValue(const std::string& a_section, const std::string& a_key,
+                        const std::string& a_value)
     {
         std::vector<std::string> lines;
         {
             std::ifstream in(kIniPath);
-            std::string   line;
+            std::string line;
             while (std::getline(in, line)) {
                 if (!line.empty() && line.back() == '\r') {
                     line.pop_back();
@@ -251,15 +247,17 @@ namespace
         const auto wantKey = Lower(a_key);
         const auto newLine = a_key + "=" + a_value;
 
-        bool        inSection = false;
-        bool        sectionFound = false;
-        bool        replaced = false;
+        bool inSection = false;
+        bool sectionFound = false;
+        bool replaced = false;
         std::size_t lastInSection = 0;
+
         for (std::size_t i = 0; i < lines.size() && !replaced; ++i) {
             const auto t = Trim(lines[i]);
             if (!t.empty() && t[0] == '[') {
                 const auto end = t.find(']');
-                inSection = (Lower(Trim(t.substr(1, end == std::string::npos ? std::string::npos : end - 1))) == wantSection);
+                inSection = Lower(Trim(t.substr(
+                    1, end == std::string::npos ? std::string::npos : end - 1))) == wantSection;
                 if (inSection) {
                     sectionFound = true;
                     lastInSection = i;
@@ -273,7 +271,8 @@ namespace
                 lastInSection = i;
             }
             const auto eq = t.find('=');
-            if (!t.empty() && t[0] != ';' && t[0] != '#' && eq != std::string::npos &&
+            if (!t.empty() && t[0] != ';' && t[0] != '#' &&
+                eq != std::string::npos &&
                 Lower(Trim(t.substr(0, eq))) == wantKey) {
                 lines[i] = newLine;
                 replaced = true;
@@ -338,6 +337,7 @@ namespace
                 spdlog::warn("invalid value in section [{}] of the .ini", sec.name);
             }
         }
+
         if (!loaded.empty()) {
             g_cfg.categories = std::move(loaded);
         }
@@ -350,19 +350,22 @@ namespace
             spdlog::warn("fOutgoingMult too small, using 0.01");
             g_cfg.outgoing = 0.01f;
         }
-        spdlog::info("config: enabled={} debug={} base={} outgoing={} default={} categories={}",
-            g_cfg.enabled, g_cfg.debugLog, g_cfg.baseIncoming, g_cfg.outgoing, g_cfg.defaultIncoming, g_cfg.categories.size());
+
+        spdlog::info(
+            "config: enabled={} debug={} base={} outgoing={} default={} categories={}",
+            g_cfg.enabled, g_cfg.debugLog, g_cfg.baseIncoming, g_cfg.outgoing,
+            g_cfg.defaultIncoming, g_cfg.categories.size());
     }
 
-    // ------------------------------------------------------------------ matching
     std::string RaceKey(const RE::TESRace* a_race)
     {
         if (!a_race) {
             return "none";
         }
         const auto* file = a_race->GetFile(0);
-        char        buf[32];
-        std::snprintf(buf, sizeof(buf), "|0x%X", static_cast<unsigned>(a_race->GetLocalFormID()));
+        char buf[32];
+        std::snprintf(buf, sizeof(buf), "|0x%X",
+            static_cast<unsigned>(a_race->GetLocalFormID()));
         return std::string(file ? std::string(file->GetFilename()) : "?") + buf;
     }
 
@@ -382,9 +385,14 @@ namespace
                 }
                 try {
                     const auto mod = Trim(entry.substr(0, bar));
-                    const auto id = static_cast<RE::FormID>(std::stoul(Trim(entry.substr(bar + 1)), nullptr, 16));
+                    const auto id = static_cast<RE::FormID>(
+                        std::stoul(Trim(entry.substr(bar + 1)), nullptr, 16));
                     if (auto* form = handler->LookupForm(id, mod)) {
-                        c.raceIDs.push_back(form->GetFormID());
+                        if (auto* race = form->As<RE::TESRace>()) {
+                            c.raceIDs.push_back(race->GetFormID());
+                        } else {
+                            spdlog::warn("[{}] '{}' resolved but is not a race", c.name, entry);
+                        }
                     } else {
                         spdlog::warn("[{}] race '{}' not found (is the plugin loaded?)", c.name, entry);
                     }
@@ -414,86 +422,124 @@ namespace
         if (!a_actor) {
             return nullptr;
         }
-        const auto*       race = a_actor->GetRace();
-        const char*       rawName = a_actor->GetName();
+        const auto* race = a_actor->GetRace();
+        const char* rawName = a_actor->GetName();
         const std::string name = rawName ? Lower(rawName) : std::string();
 
         for (const auto& c : g_cfg.categories) {
             if (!c.keywords.empty() && HasAnyKeyword(a_actor, c.keywords)) {
                 return &c;
             }
-            if (race && std::find(c.raceIDs.begin(), c.raceIDs.end(), race->GetFormID()) != c.raceIDs.end()) {
+            if (race && std::find(c.raceIDs.begin(), c.raceIDs.end(),
+                                  race->GetFormID()) != c.raceIDs.end()) {
                 return &c;
             }
-            if (!name.empty() && std::find(c.names.begin(), c.names.end(), name) != c.names.end()) {
+            if (!name.empty() &&
+                std::find(c.names.begin(), c.names.end(), name) != c.names.end()) {
                 return &c;
             }
         }
         return nullptr;
     }
 
-    // ------------------------------------------------------------------ debug log (summarized)
     struct LogState
     {
         std::chrono::steady_clock::time_point last{};
-        int                                   suppressed{ 0 };
+        int suppressed{ 0 };
     };
     std::unordered_map<std::string, LogState> g_logState;
 
-    void LogHit(const char* a_label, RE::Actor* a_who, const Category* a_cat, float a_before, float a_after)
+    void LogHit(const char* a_label, RE::Actor* a_who, const Category* a_cat,
+                float a_before, float a_after)
     {
-        const char*       rawName = a_who->GetName();
+        const char* rawName = a_who->GetName();
         const std::string key = std::string(a_label) + "|" + (rawName ? rawName : "");
-        const auto        now = std::chrono::steady_clock::now();
-        auto&             st = g_logState[key];
-        if (st.last.time_since_epoch().count() != 0 && now - st.last < std::chrono::seconds(1)) {
+        const auto now = std::chrono::steady_clock::now();
+        auto& st = g_logState[key];
+
+        if (st.last.time_since_epoch().count() != 0 &&
+            now - st.last < std::chrono::seconds(1)) {
             ++st.suppressed;
             return;
         }
+
         std::string extra;
         if (st.suppressed > 0) {
-            extra = " (+" + std::to_string(st.suppressed) + " similar hits in the last second)";
+            extra = " (+" + std::to_string(st.suppressed) +
+                    " similar hits in the last second)";
         }
         st.last = now;
         st.suppressed = 0;
 
         const auto* race = a_who->GetRace();
         spdlog::info("{} '{}' [{}] race='{}' ({}): damage {:.2f} -> {:.2f}{}",
-            a_label, rawName ? rawName : "?", a_cat ? a_cat->name.c_str() : "Default",
-            race && race->GetName() ? race->GetName() : "?", RaceKey(race), a_before, a_after, extra);
+            a_label, rawName ? rawName : "?",
+            a_cat ? a_cat->name.c_str() : "Default",
+            race && race->GetName() ? race->GetName() : "?",
+            RaceKey(race), a_before, a_after, extra);
     }
 
-    // Applies the delta directly to Health because HandleHealthDamage runs AFTER the engine subtracts a_damage.
-    void ApplyHealthDelta(RE::Actor* a_target, float a_originalDamage, float a_scaledDamage)
-    {
-        const float diff = a_scaledDamage - a_originalDamage;
-        if (std::fabs(diff) <= 0.001f) {
-            return;
-        }
-        if (auto* avOwner = a_target->AsActorValueOwner()) {
-            avOwner->RestoreActorValue(RE::ACTOR_VALUE_MODIFIER::kDamage, RE::ActorValue::kHealth, diff);
-        }
-    }
-
-    // ------------------------------------------------------------------ hooks
+    // Hook 1: damage received by the player.
+    // Adds an immediate health-delta trace around the original function.
     struct PlayerDamageHook
     {
         static void Thunk(RE::Actor* a_this, RE::Actor* a_attacker, float a_damage)
         {
-            if (g_cfg.enabled && a_this && a_attacker && a_attacker != a_this && std::fabs(a_damage) > 0.001f) {
-                const Category* cat = Classify(a_attacker);
-                const float     mult = cat ? cat->incoming : g_cfg.defaultIncoming;
-                const float     scaled = a_damage * (mult / g_cfg.baseIncoming);
+            auto* player = RE::PlayerCharacter::GetSingleton();
+            const bool validHit =
+                g_cfg.enabled &&
+                a_this &&
+                player &&
+                a_this == player &&
+                a_attacker &&
+                a_attacker != a_this;
+
+            const float incomingBefore = a_damage;
+            const float healthBefore = validHit
+                ? a_this->GetActorValue(RE::ActorValue::kHealth)
+                : 0.0f;
+
+            const Category* cat = nullptr;
+            float targetMultiplier = 1.0f;
+
+            if (validHit) {
+                cat = Classify(a_attacker);
+                targetMultiplier = cat ? cat->incoming : g_cfg.defaultIncoming;
+
+                const float base = std::max(g_cfg.baseIncoming, 0.01f);
+                a_damage *= targetMultiplier / base;
+
                 if (g_cfg.debugLog) {
-                    LogHit("hit by", a_attacker, cat, a_damage, scaled);
+                    LogHit("hit by", a_attacker, cat, incomingBefore, a_damage);
+                    spdlog::info(
+                        "DAMAGE TRACE: attacker='{}' base={} target={} input={} forwarded={}",
+                        a_attacker->GetName() ? a_attacker->GetName() : "?",
+                        base, targetMultiplier, incomingBefore, a_damage);
                 }
-                ApplyHealthDelta(a_this, a_damage, scaled);
-                a_damage = scaled;
-            } else if (g_cfg.enabled && g_cfg.debugLog && std::fabs(a_damage) >= 0.05f) {
-                spdlog::info("damage with NO attacker ({}): {:.2f} (no category applied)",
-                    a_attacker ? "attacker is the player" : "attacker is null", a_damage);
+            } else if (g_cfg.enabled && g_cfg.debugLog &&
+                       std::fabs(a_damage) >= 0.05f) {
+                spdlog::info(
+                    "damage with NO usable attacker: thisIsPlayer={} attackerIsNull={} damage={}",
+                    a_this == player,
+                    a_attacker == nullptr,
+                    a_damage);
             }
+
+            // Forward the modified value to the original virtual function exactly once.
             func(a_this, a_attacker, a_damage);
+
+            if (validHit && g_cfg.debugLog) {
+                const float healthAfter =
+                    a_this->GetActorValue(RE::ActorValue::kHealth);
+
+                spdlog::info(
+                    "HEALTH TRACE: attacker='{}' healthBefore={} healthAfter={} actualLoss={} forwardedDamage={}",
+                    a_attacker->GetName() ? a_attacker->GetName() : "?",
+                    healthBefore,
+                    healthAfter,
+                    healthBefore - healthAfter,
+                    a_damage);
+            }
         }
 
         static inline REL::Relocation<decltype(Thunk)> func;
@@ -506,18 +552,20 @@ namespace
         }
     };
 
+    // Hook 2: damage dealt by the player to NPCs/creatures.
     struct NpcDamageHook
     {
         static void Thunk(RE::Actor* a_this, RE::Actor* a_attacker, float a_damage)
         {
-            if (g_cfg.enabled && a_this && a_attacker && a_attacker->IsPlayerRef() && a_this != a_attacker && std::fabs(a_damage) > 0.001f) {
+            if (g_cfg.enabled && a_this && a_attacker &&
+                a_attacker->IsPlayerRef() && a_this != a_attacker) {
                 const Category* cat = Classify(a_this);
                 if (cat && cat->outgoing >= 0.0f) {
-                    const float scaled = a_damage * (cat->outgoing / g_cfg.outgoing);
+                    const float base = std::max(g_cfg.outgoing, 0.01f);
+                    const float scaled = a_damage * (cat->outgoing / base);
                     if (g_cfg.debugLog) {
                         LogHit("you hit", a_this, cat, a_damage, scaled);
                     }
-                    ApplyHealthDelta(a_this, a_damage, scaled);
                     a_damage = scaled;
                 }
             }
@@ -534,7 +582,6 @@ namespace
         }
     };
 
-    // ------------------------------------------------------------------ game settings
     void SetGameSetting(const char* a_name, float a_value, bool a_warnIfChanged)
     {
         auto* collection = RE::GameSettingCollection::GetSingleton();
@@ -545,7 +592,9 @@ namespace
         }
         const float old = setting->GetFloat();
         if (a_warnIfChanged && std::fabs(old - 1.0f) > 0.001f) {
-            spdlog::warn("{} was {} before this mod (vanilla Adept is 1.0): another mod may also change it", a_name, old);
+            spdlog::warn(
+                "{} was {} before this mod (vanilla Adept is 1.0): another mod may also change it",
+                a_name, old);
         }
         setting->data.f = a_value;
         spdlog::info("{}: {} -> {}", a_name, old, a_value);
@@ -553,22 +602,10 @@ namespace
 
     void ApplyGameSettings(bool a_warnIfChanged)
     {
-        SetGameSetting("fDiffMultHPToPCVE", g_cfg.baseIncoming, false);
-        SetGameSetting("fDiffMultHPToPCE", g_cfg.baseIncoming, false);
         SetGameSetting("fDiffMultHPToPCN", g_cfg.baseIncoming, a_warnIfChanged);
-        SetGameSetting("fDiffMultHPToPCH", g_cfg.baseIncoming, false);
-        SetGameSetting("fDiffMultHPToPCVH", g_cfg.baseIncoming, false);
-        SetGameSetting("fDiffMultHPToPCL", g_cfg.baseIncoming, false);
-
-        SetGameSetting("fDiffMultHPByPCVE", g_cfg.outgoing, false);
-        SetGameSetting("fDiffMultHPByPCE", g_cfg.outgoing, false);
         SetGameSetting("fDiffMultHPByPCN", g_cfg.outgoing, a_warnIfChanged);
-        SetGameSetting("fDiffMultHPByPCH", g_cfg.outgoing, false);
-        SetGameSetting("fDiffMultHPByPCVH", g_cfg.outgoing, false);
-        SetGameSetting("fDiffMultHPByPCL", g_cfg.outgoing, false);
     }
 
-    // ------------------------------------------------------------------ SKSE Menu Framework page (optional)
     bool g_savedMessage = false;
 
     void SaveAllToIni()
@@ -590,29 +627,36 @@ namespace
     {
         ImGuiMCP::SeparatorText("Global");
         bool changed = false;
-        changed |= ImGuiMCP::SliderFloat("Base incoming (all damage)", &g_cfg.baseIncoming, 0.5f, 6.0f, "%.2f");
-        changed |= ImGuiMCP::SliderFloat("Your damage (all sources)", &g_cfg.outgoing, 0.1f, 3.0f, "%.2f");
+        changed |= ImGuiMCP::SliderFloat(
+            "Base incoming (all damage)", &g_cfg.baseIncoming, 0.5f, 6.0f, "%.2f");
+        changed |= ImGuiMCP::SliderFloat(
+            "Your damage (all sources)", &g_cfg.outgoing, 0.1f, 3.0f, "%.2f");
         if (changed) {
             ApplyGameSettings(false);
             g_savedMessage = false;
         }
-        if (ImGuiMCP::SliderFloat("Default (no category)", &g_cfg.defaultIncoming, 0.1f, 6.0f, "%.2f")) {
+        if (ImGuiMCP::SliderFloat(
+                "Default (no category)", &g_cfg.defaultIncoming, 0.1f, 6.0f, "%.2f")) {
             g_savedMessage = false;
         }
 
-        ImGuiMCP::SeparatorText("Damage you receive, per enemy type (final multiplier)");
+        ImGuiMCP::SeparatorText(
+            "Damage you receive, per enemy type (final multiplier)");
         for (auto& c : g_cfg.categories) {
             const std::string label = c.name + " (in)";
-            if (ImGuiMCP::SliderFloat(label.c_str(), &c.incoming, 0.1f, 6.0f, "%.2f")) {
+            if (ImGuiMCP::SliderFloat(
+                    label.c_str(), &c.incoming, 0.1f, 6.0f, "%.2f")) {
                 g_savedMessage = false;
             }
         }
 
-        ImGuiMCP::SeparatorText("Damage you deal, per enemy type (final multiplier)");
+        ImGuiMCP::SeparatorText(
+            "Damage you deal, per enemy type (final multiplier)");
         for (auto& c : g_cfg.categories) {
-            float             eff = c.outgoing >= 0.0f ? c.outgoing : g_cfg.outgoing;
+            float eff = c.outgoing >= 0.0f ? c.outgoing : g_cfg.outgoing;
             const std::string label = c.name + " (out)";
-            if (ImGuiMCP::SliderFloat(label.c_str(), &eff, 0.1f, 3.0f, "%.2f")) {
+            if (ImGuiMCP::SliderFloat(
+                    label.c_str(), &eff, 0.1f, 3.0f, "%.2f")) {
                 c.outgoing = eff;
                 g_savedMessage = false;
             }
@@ -635,7 +679,8 @@ namespace
     void RegisterMenu()
     {
         if (!SKSEMenuFramework::IsInstalled()) {
-            spdlog::info("SKSE Menu Framework not installed; menu disabled (use the .ini)");
+            spdlog::info(
+                "SKSE Menu Framework not installed; menu disabled (use the .ini)");
             return;
         }
         SKSEMenuFramework::SetSection("Souls Combat Balance");
@@ -666,7 +711,8 @@ SKSE_PLUGIN_LOAD(const SKSE::LoadInterface* skse)
     SKSE::GetMessagingInterface()->RegisterListener(OnMessage);
 
     if (REL::Module::IsVR()) {
-        spdlog::warn("Skyrim VR is not supported by the damage hooks; only the game settings will be applied");
+        spdlog::warn(
+            "Skyrim VR is not supported by the damage hooks; only the game settings will be applied");
     } else {
         PlayerDamageHook::Install();
         NpcDamageHook::Install();
