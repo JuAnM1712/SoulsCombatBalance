@@ -1,0 +1,13 @@
+THIRD-PARTY NOTICES
+===================
+
+CommonLibSSE-NG (CommonLibVR "ng" branch, and its shared libraries)
+-------------------------------------------------------------------
+License: GPL-3.0-or-later (some parts under MIT; see the project's own license files)
+Source:  https://github.com/alandtse/CommonLibVR (branch "ng")
+This plugin is linked with CommonLibSSE-NG and is therefore distributed under
+the GNU General Public License, version 3 or later (see LICENSE.txt).
+
+SKSE (Skyrim Script Extender)
+-----------------------------
+This plugin requires SKSE64. https://skse.silverlock.org/
