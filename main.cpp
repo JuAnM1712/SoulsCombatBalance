@@ -506,7 +506,7 @@ namespace
                 cat = Classify(a_attacker);
                 targetMultiplier = cat ? cat->incoming : g_cfg.defaultIncoming;
 
-                const float base = std::max(g_cfg.baseIncoming, 0.01f);
+                const float base = (std::max)(g_cfg.baseIncoming, 0.01f);
                 a_damage *= targetMultiplier / base;
 
                 if (g_cfg.debugLog) {
@@ -561,7 +561,7 @@ namespace
                 a_attacker->IsPlayerRef() && a_this != a_attacker) {
                 const Category* cat = Classify(a_this);
                 if (cat && cat->outgoing >= 0.0f) {
-                    const float base = std::max(g_cfg.outgoing, 0.01f);
+                    const float base = (std::max)(g_cfg.outgoing, 0.01f);
                     const float scaled = a_damage * (cat->outgoing / base);
                     if (g_cfg.debugLog) {
                         LogHit("you hit", a_this, cat, a_damage, scaled);
