@@ -2,9 +2,10 @@ SoulsCombatBalance
 ==================
 SKSE plugin for Skyrim that changes combat damage:
 - Damage you deal (weapons, arrows AND spells): multiplied by a value you choose.
-- Damage you receive: spells and dragon breath use one base value; physical hits
-  (melee, claws, bites, arrows) use a separate multiplier per enemy type
-  (humanoids and draugr, dragons, animals, etc.).
+- Damage you receive: a base value for everything (including traps and the environment),
+  and a separate final multiplier per enemy type (humanoids and draugr, dragons, animals,
+  etc.) for everything that enemy does to you: weapons, claws, bites, arrows, spells and
+  dragon breath.
 All values are in SoulsCombatBalance.ini, created automatically on first run.
 Made for the normal difficulty (Adept).
 
