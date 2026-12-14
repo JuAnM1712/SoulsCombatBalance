@@ -257,45 +257,78 @@ namespace
         return false;
     }
 
+    // The game applies the health loss by itself: changing the damage passed to HandleHealthDamage has no
+    // effect on the real health (confirmed with the debug log). So instead of changing the argument, the hook
+    // lets the original run untouched and then adds/removes the DIFFERENCE directly on the player's health.
+    void QueueHealthAdjust(RE::ActorHandle a_handle, float a_delta)
+    {
+        auto* tasks = SKSE::GetTaskInterface();
+        if (!tasks) {
+            return;
+        }
+        // runs on the game's main thread, after the current hit was processed
+        tasks->AddTask([a_handle, a_delta]() {
+            auto actor = a_handle.get();
+            if (!actor) {
+                return;
+            }
+            auto*       avo = actor->AsActorValueOwner();
+            const float hpBefore = avo->GetActorValue(RE::ActorValue::kHealth);
+            if (hpBefore <= 0.0f) {
+                return;  // already dead: never bring the player back
+            }
+            if (a_delta < 0.0f) {
+                avo->DamageActorValue(RE::ActorValue::kHealth, -a_delta);  // extra damage
+            } else {
+                avo->RestoreActorValue(RE::ActorValue::kHealth, a_delta);  // less damage than the game dealt
+            }
+            if (g_cfg.debugLog) {
+                spdlog::info("    health adjusted by {:+.2f}: {:.2f} -> {:.2f}", a_delta, hpBefore,
+                    avo->GetActorValue(RE::ActorValue::kHealth));
+            }
+        });
+    }
+
     // Hook: PlayerCharacter::HandleHealthDamage(attacker, damage)
     struct PlayerDamageHook
     {
         static void Thunk(RE::Actor* a_this, RE::Actor* a_attacker, float a_damage)
         {
-            if (g_cfg.enabled && a_this && a_attacker && a_attacker != a_this) {
-                float       mult = g_cfg.defaultIncoming;
-                const char* category = "Default";
+            // the original always receives the original damage
+            func(a_this, a_attacker, a_damage);
+
+            if (!g_cfg.enabled || !a_this) {
+                return;
+            }
+
+            if (a_attacker && a_attacker != a_this) {
+                const Category* cat = nullptr;
+                float           mult = g_cfg.defaultIncoming;
+                const char*     category = "Default";
                 for (const auto& c : g_cfg.categories) {
                     if (HasAnyKeyword(a_attacker, c.keywords)) {
+                        cat = &c;
                         mult = c.incoming;
                         category = c.name.c_str();
                         break;
                     }
                 }
+                (void)cat;
 
-                const float scaled = a_damage * (mult / g_cfg.baseIncoming);
+                // a_damage is negative (health lost). The game already applied it with the base multiplier.
+                const float ratio = mult / g_cfg.baseIncoming;
+                const float delta = a_damage * (ratio - 1.0f);  // negative = extra damage, positive = give back
                 if (g_cfg.debugLog) {
-                    spdlog::info("hit by '{}' [{}]: damage {:.2f} -> {:.2f} (x{:.3f})",
-                        a_attacker->GetName(), category, a_damage, scaled, mult / g_cfg.baseIncoming);
+                    spdlog::info("hit by '{}' [{}]: game damage {:.2f}, wanted x{:.3f}, adjustment {:+.2f}",
+                        a_attacker->GetName(), category, a_damage, ratio, delta);
                 }
-                a_damage = scaled;
-
-                if (g_cfg.debugLog) {
-                    // diagnostic: measure the player's real health change around the original function
-                    auto*       avo = a_this->AsActorValueOwner();
-                    const float hpBefore = avo->GetActorValue(RE::ActorValue::kHealth);
-                    func(a_this, a_attacker, a_damage);
-                    const float hpAfter = avo->GetActorValue(RE::ActorValue::kHealth);
-                    spdlog::info("    health {:.2f} -> {:.2f} (lost {:.2f}) | damage passed to the game: {:.2f}",
-                        hpBefore, hpAfter, hpBefore - hpAfter, a_damage);
-                    return;
+                if (std::fabs(delta) >= 0.01f) {
+                    QueueHealthAdjust(a_this->GetHandle(), delta);
                 }
-            } else if (g_cfg.enabled && g_cfg.debugLog && std::fabs(a_damage) >= 0.05f) {
-                // diagnostic: damage that reaches the player with no usable attacker
-                spdlog::info("damage with NO attacker ({}): {:.2f} (no category applied)",
+            } else if (g_cfg.debugLog && std::fabs(a_damage) >= 0.05f) {
+                spdlog::info("damage with NO attacker ({}): {:.2f} (base multiplier only)",
                     a_attacker ? "attacker is the player" : "attacker is null", a_damage);
             }
-            func(a_this, a_attacker, a_damage);
         }
 
         static inline REL::Relocation<decltype(Thunk)> func;
