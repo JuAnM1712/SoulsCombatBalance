@@ -16,7 +16,7 @@ target("SoulsCombatBalance")
         description = "Damage multipliers by enemy type"
     })
 
-    add_files("*.cpp")
-    add_headerfiles("*.h")
+    add_files("src/*.cpp")
+    add_headerfiles("src/*.h")
     add_includedirs("src")
-    set_pcxxheader("pch.h")
+    set_pcxxheader("src/pch.h")
