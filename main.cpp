@@ -18,17 +18,17 @@
 // header (MIT). See THIRD_PARTY_NOTICES.txt.
 //
 // How it works (made for the Adept / normal difficulty):
-//  1) The game's own difficulty settings (game settings) are set at startup:
-//       fDiffMultHPToPCN = BaseIncomingMult  -> base for the damage the player RECEIVES. It applies to
-//                                               everything, including damage with no attacker (traps, environment)
-//       fDiffMultHPByPCN = OutgoingMult      -> damage the player DEALS, from every source (spells included)
-//  2) The game applies health loss by itself, so changing the damage passed to HandleHealthDamage has no
-//     effect (confirmed with the debug log). The hooks let the original run untouched and then add/remove
-//     the DIFFERENCE directly on the actor's health:
-//       hook on the player  -> every hit that HAS an attacker (weapons, arrows, claws, bites, spells, dragon
-//                              breath):  finalMult = TypeMult / BaseIncomingMult   (final result = TypeMult)
-//       hook on NPCs        -> damage the PLAYER deals, only for categories that define fOutgoingMult:
-//                              finalMult = CategoryOutgoing / OutgoingMult
+//  1) HandleHealthDamage runs AFTER the game already took the health (changing its damage argument has no
+//     effect, and a raw hit that drops health to 0 kills before any give-back can happen). So the mod NEVER
+//     gives damage back: the game's difficulty settings are set to the SMALLEST multiplier in use, and the
+//     hooks only ADD the missing extra damage on top:
+//       fDiffMultHPToPCN = min(BaseIncoming, DefaultIncoming, every category fIncomingMult)
+//       fDiffMultHPByPCN = min(OutgoingMult, every category fOutgoingMult)
+//  2) hook on the player -> extra = rawDamage * (wanted / gameSetting - 1), always >= 0
+//       hit with an attacker   : wanted = category fIncomingMult (or fDefaultIncomingMult)
+//       hit with no attacker   : wanted = fBaseIncomingMult (traps, falls, environment)
+//     hook on NPCs -> damage the PLAYER deals: wanted = category fOutgoingMult (or the global fOutgoingMult)
+//     Because the raw hit is never bigger than the final hit, a hit that should not kill never kills.
 //  3) Enemies are matched to categories by keywords, actor names or races (first match wins).
 //  4) Optional in-game menu (SKSE Menu Framework): edit every value live and see the last attacker.
 
@@ -71,13 +71,17 @@ namespace
     {
         bool  enabled = true;
         bool  debugLog = false;
-        float baseIncoming = 2.0f;      // applied to fDiffMultHPToPCN
-        float outgoing = 0.75f;         // applied to fDiffMultHPByPCN
+        float baseIncoming = 2.0f;      // damage with no attacker (traps, falls, environment)
+        float outgoing = 0.75f;         // damage the player deals (categories with no fOutgoingMult)
         float defaultIncoming = 1.5f;   // attackers that match no category
         std::vector<Category> categories;
     };
 
     Config g_cfg;
+
+    // Values actually written to the game settings (the smallest multiplier in use, see the header).
+    float g_gameIncoming = 2.0f;
+    float g_gameOutgoing = 0.75f;
 
     void SetupLog()
     {
@@ -187,12 +191,11 @@ namespace
                "; Repeated hits from the same attacker are summarized (one line per second).\n"
                "bEnableDebugLog=0\n"
                "\n"
-               "; Base for the damage the player RECEIVES (game setting fDiffMultHPToPCN).\n"
-               "; It applies to everything, including damage with no attacker (traps, environment).\n"
-               "; Attacks that have an attacker (weapons, arrows, spells, dragon breath) are then adjusted\n"
-               "; to the per-type value of the categories below.\n"
+               "; Damage the player RECEIVES with NO attacker (traps, falls, environment).\n"
+               "; Attacks that have an attacker (weapons, arrows, spells, dragon breath) use the categories below.\n"
+               "; (The game setting fDiffMultHPToPCN is set to the smallest of all values; the mod adds the rest.)\n"
                "fBaseIncomingMult=2.0\n"
-               "; Damage the player DEALS, from ALL sources (including spells). Game setting fDiffMultHPByPCN.\n"
+               "; Damage the player DEALS (including spells) to enemies whose category has no fOutgoingMult.\n"
                "fOutgoingMult=0.75\n"
                "; Final multiplier for attackers that match no category below\n"
                "fDefaultIncomingMult=1.5\n"
@@ -457,7 +460,7 @@ namespace
         std::string race;
         float       gameDamage{ 0.0f };
         float       wantedRatio{ 1.0f };
-        float       adjustment{ 0.0f };
+        float       extra{ 0.0f };
     };
     std::mutex g_lastMutex;
     LastHit    g_lastIncoming;  // last hit the player received
@@ -488,7 +491,7 @@ namespace
     }
 
     void RecordHit(const char* a_label, LastHit& a_slot, RE::Actor* a_who, const Category* a_cat,
-        float a_damage, float a_ratio, float a_delta)
+        float a_damage, float a_ratio, float a_extra)
     {
         const char* rawName = a_who->GetName();
         const auto* race = a_who->GetRace();
@@ -500,7 +503,7 @@ namespace
             a_slot.race = RaceKey(race);
             a_slot.gameDamage = a_damage;
             a_slot.wantedRatio = a_ratio;
-            a_slot.adjustment = a_delta;
+            a_slot.extra = a_extra;
         }
         if (!g_cfg.debugLog) {
             return;
@@ -509,45 +512,33 @@ namespace
         if (!RateLimitOk(std::string(a_label) + "|" + (rawName ? rawName : ""), extra)) {
             return;
         }
-        spdlog::info("{} '{}' [{}] race='{}' ({}): game damage {:.2f}, wanted x{:.3f}, adjustment {:+.2f}{}",
+        spdlog::info("{} '{}' [{}] race='{}' ({}): game damage {:.2f}, wanted x{:.3f}, extra {:.2f}{}",
             a_label, rawName ? rawName : "?", a_cat ? a_cat->name.c_str() : "Default",
-            race && race->GetName() ? race->GetName() : "?", RaceKey(race), a_damage, a_ratio, a_delta, extra);
+            race && race->GetName() ? race->GetName() : "?", RaceKey(race), a_damage, a_ratio, a_extra, extra);
     }
 
     // The game applies the health loss by itself: changing the damage passed to HandleHealthDamage has no
     // effect on the real health (confirmed with the debug log). So the hooks let the original run untouched
-    // and then add/remove the DIFFERENCE directly on the actor's health.
-    // a_expectedHp (optional, > 0): the health the hit should leave AFTER the multiplier. Used only as a safety
-    // net: if the raw damage dropped health to <= 0 but the actor is not dead yet and should have survived,
-    // health is put back to that value.
-    void QueueHealthAdjust(RE::ActorHandle a_handle, float a_delta, float a_expectedHp = -1.0f)
+    // and then deal the EXTRA damage directly on the actor's health. a_extra is always >= 0: the game
+    // settings hold the smallest multiplier, so nothing is ever given back (a give-back comes too late
+    // when the raw hit already took health to 0).
+    void QueueExtraDamage(RE::ActorHandle a_handle, float a_extra)
     {
         auto* tasks = SKSE::GetTaskInterface();
-        if (!tasks) {
+        if (!tasks || a_extra <= 0.0f) {
             return;
         }
         // runs on the game's main thread, after the current hit was processed
-        tasks->AddTask([a_handle, a_delta, a_expectedHp]() {
+        tasks->AddTask([a_handle, a_extra]() {
             auto actor = a_handle.get();
-            if (!actor) {
+            if (!actor || actor->IsDead()) {
                 return;
             }
-            auto*       avo = actor->AsActorValueOwner();
-            const float hpBefore = avo->GetActorValue(RE::ActorValue::kHealth);
-            if (hpBefore <= 0.0f) {
-                if (a_expectedHp > 0.0f && !actor->IsDead()) {
-                    avo->RestoreActorValue(RE::ActorValue::kHealth, a_expectedHp - hpBefore);
-                    if (g_cfg.debugLog) {
-                        spdlog::info("safety net: health was {:.2f} after the hit, put back to {:.2f}", hpBefore, a_expectedHp);
-                    }
-                }
-                return;  // already dead: never bring anybody back
+            auto* avo = actor->AsActorValueOwner();
+            if (avo->GetActorValue(RE::ActorValue::kHealth) <= 0.0f) {
+                return;
             }
-            if (a_delta < 0.0f) {
-                avo->DamageActorValue(RE::ActorValue::kHealth, -a_delta);  // extra damage
-            } else {
-                avo->RestoreActorValue(RE::ActorValue::kHealth, a_delta);  // less damage than the game dealt
-            }
+            avo->DamageActorValue(RE::ActorValue::kHealth, a_extra);
         });
     }
 
@@ -561,56 +552,24 @@ namespace
                 return;
             }
 
-            if (a_attacker && a_attacker != a_this) {
-                const Category* cat = Classify(a_attacker);
-                const float     mult = cat ? cat->incoming : g_cfg.defaultIncoming;
-                const float     ratio = mult / g_cfg.baseIncoming;
-                const float     delta = a_damage * (ratio - 1.0f);  // negative = extra damage, positive = give back
-
-                // v1.3 lethal guard: the game takes the RAW damage first and the give-back came later, so a hit
-                // whose raw damage is >= current health killed the player even when the final damage (after the
-                // multiplier) would not. In that case, give the difference back BEFORE the hit lands.
-                float       given = 0.0f;
-                auto*       avo = a_this->AsActorValueOwner();
-                const float hpBefore = avo->GetActorValue(RE::ActorValue::kHealth);
-                const float expectedHp = hpBefore + a_damage * ratio;  // health the hit should leave
-                {
-                    const bool rawWouldKill = hpBefore > 0.0f && hpBefore + a_damage <= 0.0f;
-                    const bool finalSurvives = expectedHp > 0.0f;
-                    if (delta > 0.0f && rawWouldKill && finalSurvives) {
-                        avo->RestoreActorValue(RE::ActorValue::kHealth, delta);
-                        const float hpAfter = avo->GetActorValue(RE::ActorValue::kHealth);
-                        given = std::clamp(hpAfter - hpBefore, 0.0f, delta);
-                        if (g_cfg.debugLog) {
-                            spdlog::info("lethal guard: health {:.2f} -> {:.2f} before the hit (wanted +{:.2f}, got +{:.2f})",
-                                hpBefore, hpAfter, delta, given);
-                        }
-                    }
-                }
-
-                const float hpAtCall = g_cfg.debugLog ? avo->GetActorValue(RE::ActorValue::kHealth) : 0.0f;
-
-                func(a_this, a_attacker, a_damage);  // the original always gets the original damage
-
-                if (g_cfg.debugLog) {
-                    spdlog::info("hit trace: health {:.2f} before the game's hit -> {:.2f} after (raw {:.2f}, expected {:.2f}, "
-                                 "guard gave {:.2f}, health before guard {:.2f}, dead={})",
-                        hpAtCall, avo->GetActorValue(RE::ActorValue::kHealth), a_damage, expectedHp, given, hpBefore,
-                        a_this->IsDead());
-                }
-
-                RecordHit("hit by", g_lastIncoming, a_attacker, cat, a_damage, ratio, delta);
-                const float remaining = delta - given;  // what the guard did not already give back
-                if (std::fabs(remaining) >= 0.01f) {
-                    QueueHealthAdjust(a_this->GetHandle(), remaining, expectedHp);
-                }
-                return;
-            }
-
             func(a_this, a_attacker, a_damage);  // the original always gets the original damage
-            if (g_cfg.debugLog && std::fabs(a_damage) >= 0.05f) {
-                spdlog::info("damage with NO attacker ({}): {:.2f} (base multiplier only)",
-                    a_attacker ? "attacker is the player" : "attacker is null", a_damage);
+
+            // a_damage was dealt with the game setting (g_gameIncoming, the smallest multiplier):
+            // only extra damage is ever needed to reach the wanted multiplier.
+            const bool  hasAttacker = a_attacker && a_attacker != a_this;
+            const Category* cat = hasAttacker ? Classify(a_attacker) : nullptr;
+            const float wanted = hasAttacker ? (cat ? cat->incoming : g_cfg.defaultIncoming) : g_cfg.baseIncoming;
+            const float ratio = wanted / g_gameIncoming;
+            const float extra = std::max(0.0f, -a_damage * (ratio - 1.0f));
+
+            if (hasAttacker) {
+                RecordHit("hit by", g_lastIncoming, a_attacker, cat, a_damage, ratio, extra);
+            } else if (g_cfg.debugLog && std::fabs(a_damage) >= 0.05f) {
+                spdlog::info("damage with NO attacker ({}): {:.2f}, wanted x{:.3f}, extra {:.2f}",
+                    a_attacker ? "attacker is the player" : "attacker is null", a_damage, ratio, extra);
+            }
+            if (extra >= 0.01f) {
+                QueueExtraDamage(a_this->GetHandle(), extra);
             }
         }
 
@@ -638,14 +597,15 @@ namespace
                 return;
             }
             const Category* cat = Classify(a_this);
-            if (!cat || cat->outgoing < 0.0f) {
-                return;  // no per-type value: only the global value applies
+            const bool      perType = cat && cat->outgoing >= 0.0f;
+            const float     wanted = perType ? cat->outgoing : g_cfg.outgoing;
+            const float     ratio = wanted / g_gameOutgoing;  // >= 1: the game setting holds the smallest value
+            const float     extra = std::max(0.0f, -a_damage * (ratio - 1.0f));
+            if (perType || extra >= 0.01f) {
+                RecordHit("you hit", g_lastOutgoing, a_this, cat, a_damage, ratio, extra);
             }
-            const float ratio = cat->outgoing / g_cfg.outgoing;
-            const float delta = a_damage * (ratio - 1.0f);
-            RecordHit("you hit", g_lastOutgoing, a_this, cat, a_damage, ratio, delta);
-            if (std::fabs(delta) >= 0.01f) {
-                QueueHealthAdjust(a_this->GetHandle(), delta);
+            if (extra >= 0.01f) {
+                QueueExtraDamage(a_this->GetHandle(), extra);
             }
         }
 
@@ -669,6 +629,9 @@ namespace
             return;
         }
         const float old = setting->GetFloat();
+        if (std::fabs(old - a_value) < 0.0001f) {
+            return;  // unchanged (the menu calls this every frame while a slider moves)
+        }
         if (a_warnIfChanged && std::fabs(old - 1.0f) > 0.001f) {
             spdlog::warn("{} was {} before this mod (vanilla Adept is 1.0): another mod may also change it", a_name, old);
         }
@@ -676,10 +639,21 @@ namespace
         spdlog::info("{}: {} -> {}", a_name, old, a_value);
     }
 
+    // The game settings get the SMALLEST multiplier in use, so the hooks only ever add damage.
     void ApplyGameSettings(bool a_warnIfChanged)
     {
-        SetGameSetting("fDiffMultHPToPCN", g_cfg.baseIncoming, a_warnIfChanged);
-        SetGameSetting("fDiffMultHPByPCN", g_cfg.outgoing, a_warnIfChanged);
+        float in = std::min(g_cfg.baseIncoming, g_cfg.defaultIncoming);
+        float out = g_cfg.outgoing;
+        for (const auto& c : g_cfg.categories) {
+            in = std::min(in, c.incoming);
+            if (c.outgoing >= 0.0f) {
+                out = std::min(out, c.outgoing);
+            }
+        }
+        g_gameIncoming = std::max(in, 0.01f);
+        g_gameOutgoing = std::max(out, 0.01f);
+        SetGameSetting("fDiffMultHPToPCN", g_gameIncoming, a_warnIfChanged);
+        SetGameSetting("fDiffMultHPByPCN", g_gameOutgoing, a_warnIfChanged);
     }
 
     // ------------------------------------------------------------------ SKSE Menu Framework page (optional)
@@ -715,7 +689,7 @@ namespace
         }
         ImGuiMCP::Text("   %s  [%s]", h.who.c_str(), h.category.c_str());
         ImGuiMCP::Text("   race: %s", h.race.c_str());
-        ImGuiMCP::Text("   game damage %.2f | wanted x%.3f | adjustment %+.2f", h.gameDamage, h.wantedRatio, h.adjustment);
+        ImGuiMCP::Text("   game damage %.2f | wanted x%.3f | extra %.2f", h.gameDamage, h.wantedRatio, h.extra);
     }
 
     void __stdcall RenderMenu()
@@ -727,22 +701,14 @@ namespace
 
         ImGuiMCP::SeparatorText("Global");
         bool changed = false;
-        changed |= ImGuiMCP::SliderFloat("Base incoming (all damage)", &g_cfg.baseIncoming, 0.5f, 6.0f, "%.2f");
-        changed |= ImGuiMCP::SliderFloat("Your damage (all sources)", &g_cfg.outgoing, 0.1f, 3.0f, "%.2f");
-        if (changed) {
-            ApplyGameSettings(false);
-            g_savedMessage = false;
-        }
-        if (ImGuiMCP::SliderFloat("Default (no category)", &g_cfg.defaultIncoming, 0.1f, 6.0f, "%.2f")) {
-            g_savedMessage = false;
-        }
+        changed |= ImGuiMCP::SliderFloat("No attacker (traps, falls)", &g_cfg.baseIncoming, 0.5f, 6.0f, "%.2f");
+        changed |= ImGuiMCP::SliderFloat("Your damage (default)", &g_cfg.outgoing, 0.1f, 3.0f, "%.2f");
+        changed |= ImGuiMCP::SliderFloat("Default (no category)", &g_cfg.defaultIncoming, 0.1f, 6.0f, "%.2f");
 
         ImGuiMCP::SeparatorText("Damage you receive, per enemy type (final multiplier)");
         for (auto& c : g_cfg.categories) {
             const std::string label = c.name + " (in)";
-            if (ImGuiMCP::SliderFloat(label.c_str(), &c.incoming, 0.1f, 6.0f, "%.2f")) {
-                g_savedMessage = false;
-            }
+            changed |= ImGuiMCP::SliderFloat(label.c_str(), &c.incoming, 0.1f, 6.0f, "%.2f");
         }
 
         ImGuiMCP::SeparatorText("Damage you deal, per enemy type (final multiplier)");
@@ -751,8 +717,12 @@ namespace
             const std::string label = c.name + " (out)";
             if (ImGuiMCP::SliderFloat(label.c_str(), &eff, 0.1f, 3.0f, "%.2f")) {
                 c.outgoing = eff;
-                g_savedMessage = false;
+                changed = true;
             }
+        }
+        if (changed) {
+            ApplyGameSettings(false);  // the game settings follow the smallest value
+            g_savedMessage = false;
         }
 
         ImGuiMCP::Spacing();
