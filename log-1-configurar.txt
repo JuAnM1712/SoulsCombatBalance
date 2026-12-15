@@ -1,0 +1,400 @@
+Folders: 15
+Files: 155
+Size:       906363
+Compressed: 285682
+[0m[33m  => [0mdownload https://github.com/d99kris/rapidcsv/archive/refs/tags/v8.92.zip .. [32;1mok[0m
+finding rapidcsv from xmake ..
+[0mchecking for xmake::rapidcsv ... [32;1mrapidcsv v8.92[0m
+[0m[1m{[0m 
+  [0m[31;1mversion[0m[0m[0m[0m [2m=[0m [0m[31m"[0m[31;1mv8.92[0m[31m"[0m,
+  [0m[31;1msysincludedirs[0m[0m[0m[0m [2m=[0m [0m[1m{[0m 
+    [0m[31m"[0m[31;1mC:\Users\runneradmin\AppData\Local\.xmake\packages\r\rapidcsv\v8.92\3ea9c5686c084d99b7090d143af1b725\include[0m[31m"[0m, 
+  [0m[1m}[0m,
+  [0m[31;1mlicense[0m[0m[0m[0m [2m=[0m [0m[31m"[0m[31;1mBSD-3-Clause[0m[31m"[0m, 
+[0m[1m}[0m
+
+patching C:\Users\runneradmin\AppData\Local\.xmake\packages\r\rapidcsv\v8.92\3ea9c5686c084d99b7090d143af1b725\lib\pkgconfig\rapidcsv.pc ..
+[0m[2m> "C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\cl.exe" -c -nologo -MD -std:c++17 /EHsc -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\r\rapidcsv\v8.92\3ea9c5686c084d99b7090d143af1b725\include -FoC:\Users\RUNNER~1\AppData\Local\Temp\.xmake\261215\_3992ee3397be04f9938f4032731a2070.o C:\Users\RUNNER~1\AppData\Local\Temp\.xmake\261215\_a2a09d195c50c29f9ac39365bf776f91.cpp[0m
+[0m[33;1mC:\Users\RUNNER~1\AppData\Local\Temp\.xmake\261215\_a2a09d195c50c29f9ac39365bf776f91.cpp(7): warning C4834: discarding return value of function with [[nodiscard]] attribute[0m
+[0m[2m> checking for c++ includes(rapidcsv.h)[0m
+[0m[2m> checking for c++ snippet(test)[0m
+[0m[33m  => [0minstall rapidcsv v8.92 .. [32;1mok[0m
+C:\Program Files\Git\bin\git.exe clone https://github.com/libxse/commonlib-shared.git --filter=tree:0 --no-checkout -c core.fsmonitor=false source.tmp\commonlib-shared
+Cloning into 'source.tmp\commonlib-shared'...
+C:\Program Files\Git\bin\git.exe -c core.fsmonitor=false checkout def5f6c93db28d20307d8e55a62118fc1c4f0b6c
+Note: switching to 'def5f6c93db28d20307d8e55a62118fc1c4f0b6c'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at def5f6c feat: merge pr #18 from SkyHorizon3/main
+[0m[33m  => [0mclone https://github.com/libxse/commonlib-shared.git 2026.11.16 .. [32;1mok[0m
+C:\hostedtoolcache\windows\xmake\3.1.3\x64\xmake.exe f --diagnosis --verbose --yes -y -c --commonlib_ini=n --commonlib_json=n --commonlib_toml=n --commonlib_random=n --plat=windows --arch=x64 --mode=release --kind=static --vs=2026 --runtimes=MD --builddir=build_2b312134
+[0mchecking for cl.exe ... [32;1mC:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX64\x64\cl.exe[0m
+[0mchecking for Microsoft C/C++ Compiler (x64) ... [32;1mok[0m
+[0mchecking for Microsoft Visual Studio (x64) version ... [32;1m2026[0m
+[0m[33;1mcheckinfo: [0;2mcannot runv(zig.exe version), No such file or directory[0m
+[0mchecking for zig ... [31;1mno[0m
+[0m[33;1mcheckinfo: [0;2mcannot runv(nim.exe --version), No such file or directory[0m
+[0mchecking for nim ... [31;1mno[0m
+[0mchecking for dotnet ... [32;1mC:\Program Files\dotnet\dotnet.exe[0m
+[0mchecking for .NET SDK version ... [32;1m11.0.100[0m
+[0mchecking for .NET SDK directory ... [32;1mC:\Program Files\dotnet\sdk\11.0.100[0m
+[0mchecking for git ... [32;1mC:\Program Files\Git\bin\git.exe[0m
+[0mchecking for gzip ... [32;1mC:\Program Files\Git\usr\bin\gzip.exe[0m
+[0mchecking for tar ... [32;1mC:\Windows\System32\tar.exe[0m
+[0mchecking for curl ... [32;1mC:\hostedtoolcache\windows\xmake\3.1.3\x64\winenv\bin\curl[0m
+pinging the host(gitlab.com) ... 56 ms
+pinging the host(github.com) ... 87 ms
+C:\Program Files\Git\bin\git.exe rev-parse HEAD
+[0mchecking for ninja ... [31;1mno[0m
+[0mchecking for ninja ... [31;1mno[0m
+[0mchecking for ninja ... [32;1mC:\ProgramData\Chocolatey\bin\ninja.exe[0m
+[0mchecking for cmake ... [31;1mno[0m
+[0mchecking for cmake ... [31;1mno[0m
+[0mchecking for cmake ... [32;1mC:\Program Files\CMake\bin\cmake[0m
+finding spdlog from xmake ..
+[0mchecking for xmake::spdlog ... [32;1mspdlog v1.16.0[0m
+[0mchecking for cl.exe ... [32;1mC:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX64\x64\cl.exe[0m
+[0m[2mchecking for the c++ compiler (cxx) ... [32;1mcl.exe[0m
+configure
+{
+    commonlib_json = false
+    kind = static
+    arch = x64
+    commonlib_toml = false
+    plat = windows
+    ccache = true
+    vs = 2026
+    mode = release
+    commonlib_xbyak = false
+    dotnet = C:\Program Files\dotnet\sdk\11.0.100
+    runtimes = MD
+    commonlib_ini = false
+    commonlib_random = false
+    dotnet_sdkver = 11.0.100
+    ndk_stdcxx = true
+    builddir = build_2b312134
+    host = windows
+    clean = true
+}
+C:\hostedtoolcache\windows\xmake\3.1.3\x64\xmake.exe build --diagnosis --verbose --yes
+[0mchecking for C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX64\x64\cl.exe ... [32;1mc:\program files\microsoft visual studio\18\enterprise\vc\tools\msvc\14.52.37025\bin\hostx64\x64\cl.exe[0m
+[0m[2mchecking for flags (-std:c++23) ... [32;1mok[0m
+[0m[2m> cl.exe "-std:c++23" "-nologo"[0m
+[0m[2mchecking for flags (cl_external_includedir) ... [32;1mok[0m
+[0m[2m> cl.exe "-external:W0" "-external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\s\spdlog\v1.16.0\1053dccb2da94316b3bef3cb1db15374\include" "-nologo"[0m
+[0m[2mchecking for flags (/EHsc) ... [32;1mok[0m
+[0m[2m> cl.exe "/EHsc" "-nologo"[0m
+[0m[2mchecking for flags (/permissive-) ... [32;1mok[0m
+[0m[2m> cl.exe "/permissive-" "-nologo"[0m
+[0m[2mchecking for flags (/bigobj) ... [32;1mok[0m
+[0m[2m> cl.exe "/bigobj" "-nologo"[0m
+[0m[2mchecking for flags (/cgthreads8) ... [32;1mok[0m
+[0m[2m> cl.exe "/cgthreads8" "-nologo"[0m
+[0m[2mchecking for flags (/diagnostics:caret) ... [32;1mok[0m
+[0m[2m> cl.exe "/diagnostics:caret" "-nologo"[0m
+[0m[2mchecking for flags (/external:W0) ... [32;1mok[0m
+[0m[2m> cl.exe "/external:W0" "-nologo"[0m
+[0m[2mchecking for flags (/fp:contract) ... [32;1mok[0m
+[0m[2m> cl.exe "/fp:contract" "-nologo"[0m
+[0m[2mchecking for flags (/fp:except-) ... [32;1mok[0m
+[0m[2m> cl.exe "/fp:except-" "-nologo"[0m
+[0m[2mchecking for flags (/guard:cf-) ... [32;1mok[0m
+[0m[2m> cl.exe "/guard:cf-" "-nologo"[0m
+[0m[2mchecking for flags (/Zc:enumTypes) ... [32;1mok[0m
+[0m[2m> cl.exe "/Zc:enumTypes" "-nologo"[0m
+[0m[2mchecking for flags (/Zc:preprocessor) ... [32;1mok[0m
+[0m[2m> cl.exe "/Zc:preprocessor" "-nologo"[0m
+[0m[2mchecking for flags (/Zc:templateScope) ... [32;1mok[0m
+[0m[2m> cl.exe "/Zc:templateScope" "-nologo"[0m
+[0m[2mchecking for flags (/wd4200) ... [32;1mok[0m
+[0m[2m> cl.exe "/wd4200" "-nologo"[0m
+[0m[2mchecking for flags (/wd4201) ... [32;1mok[0m
+[0m[2m> cl.exe "/wd4201" "-nologo"[0m
+[0m[2mchecking for flags (/wd4324) ... [32;1mok[0m
+[0m[2m> cl.exe "/wd4324" "-nologo"[0m
+[0m[2mchecking for flags (/we4715) ... [32;1mok[0m
+[0m[2m> cl.exe "/we4715" "-nologo"[0m
+[0m[32;1m[  5%]:[0m [2m[36;1m<commonlib-shared>[0m compiling.release build_2b312134\.gens\commonlib-shared\windows\x64\release\src\REX\PCH.h[0m
+"C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\cl.exe" -c -Yc -nologo -MD -W4 -std:c++23 -FIC:\Users\runneradmin\AppData\Local\.xmake\cache\packages\2612\c\commonlib-shared\2026.11.16\source\commonlib-shared\build_2b312134\.gens\commonlib-shared\windows\x64\release\src\REX\PCH.h -Iinclude -DSPDLOG_COMPILED_LIB -DSPDLOG_USE_STD_FORMAT -DSPDLOG_WCHAR_TO_UTF8_SUPPORT /utf-8 -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\s\spdlog\v1.16.0\1053dccb2da94316b3bef3cb1db15374\include /EHsc /permissive- /bigobj /cgthreads8 /diagnostics:caret /external:W0 /fp:contract /fp:except- /guard:cf- /Zc:enumTypes /Zc:preprocessor /Zc:templateScope /wd4200 /wd4201 /wd4324 /we4715 -TP -Fpbuild_2b312134\.objs\commonlib-shared\windows\x64\release\gens\src\REX\cxx\PCH.h_v145.pch -Fobuild_2b312134\.objs\commonlib-shared\windows\x64\release\gens\src\REX\cxx\PCH.h_v145.pch.obj build_2b312134\.gens\commonlib-shared\windows\x64\release\src\REX\PCH.h
+[0m[2mchecking for flags (cl_sourceDependencies) ... [32;1mok[0m
+[0m[2m> cl.exe "/sourceDependencies" "C:\Users\RUNNER~1\AppData\Local\Temp\.xmake\261215\_7d586a57f58285ce646c160c09acbbc6.json" "-nologo"[0m
+[0m[32;1m[ 11%]:[0m [2m[36;1m<commonlib-shared>[0m compiling.release src\REX\FIniSettingStore.cpp[0m
+"C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\cl.exe" -c -nologo -MD -W4 -std:c++23 -YuC:\Users\runneradmin\AppData\Local\.xmake\cache\packages\2612\c\commonlib-shared\2026.11.16\source\commonlib-shared\build_2b312134\.gens\commonlib-shared\windows\x64\release\src\REX\PCH.h -FIC:\Users\runneradmin\AppData\Local\.xmake\cache\packages\2612\c\commonlib-shared\2026.11.16\source\commonlib-shared\build_2b312134\.gens\commonlib-shared\windows\x64\release\src\REX\PCH.h -Fpbuild_2b312134\.objs\commonlib-shared\windows\x64\release\gens\src\REX\cxx\PCH.h_v145.pch -Iinclude -DSPDLOG_COMPILED_LIB -DSPDLOG_USE_STD_FORMAT -DSPDLOG_WCHAR_TO_UTF8_SUPPORT /utf-8 -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\s\spdlog\v1.16.0\1053dccb2da94316b3bef3cb1db15374\include /EHsc /permissive- /bigobj /cgthreads8 /diagnostics:caret /external:W0 /fp:contract /fp:except- /guard:cf- /Zc:enumTypes /Zc:preprocessor /Zc:templateScope /wd4200 /wd4201 /wd4324 /we4715 -Fobuild_2b312134\.objs\commonlib-shared\windows\x64\release\src\REX\FIniSettingStore.cpp.obj src\REX\FIniSettingStore.cpp
+[0m[32;1m[ 11%]:[0m [2m[36;1m<commonlib-shared>[0m compiling.release src\REX\FJsonSettingStore.cpp[0m
+"C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\cl.exe" -c -nologo -MD -W4 -std:c++23 -YuC:\Users\runneradmin\AppData\Local\.xmake\cache\packages\2612\c\commonlib-shared\2026.11.16\source\commonlib-shared\build_2b312134\.gens\commonlib-shared\windows\x64\release\src\REX\PCH.h -FIC:\Users\runneradmin\AppData\Local\.xmake\cache\packages\2612\c\commonlib-shared\2026.11.16\source\commonlib-shared\build_2b312134\.gens\commonlib-shared\windows\x64\release\src\REX\PCH.h -Fpbuild_2b312134\.objs\commonlib-shared\windows\x64\release\gens\src\REX\cxx\PCH.h_v145.pch -Iinclude -DSPDLOG_COMPILED_LIB -DSPDLOG_USE_STD_FORMAT -DSPDLOG_WCHAR_TO_UTF8_SUPPORT /utf-8 -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\s\spdlog\v1.16.0\1053dccb2da94316b3bef3cb1db15374\include /EHsc /permissive- /bigobj /cgthreads8 /diagnostics:caret /external:W0 /fp:contract /fp:except- /guard:cf- /Zc:enumTypes /Zc:preprocessor /Zc:templateScope /wd4200 /wd4201 /wd4324 /we4715 -Fobuild_2b312134\.objs\commonlib-shared\windows\x64\release\src\REX\FJsonSettingStore.cpp.obj src\REX\FJsonSettingStore.cpp
+[0m[32;1m[ 11%]:[0m [2m[36;1m<commonlib-shared>[0m compiling.release src\REX\FModule.cpp[0m
+"C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\cl.exe" -c -nologo -MD -W4 -std:c++23 -YuC:\Users\runneradmin\AppData\Local\.xmake\cache\packages\2612\c\commonlib-shared\2026.11.16\source\commonlib-shared\build_2b312134\.gens\commonlib-shared\windows\x64\release\src\REX\PCH.h -FIC:\Users\runneradmin\AppData\Local\.xmake\cache\packages\2612\c\commonlib-shared\2026.11.16\source\commonlib-shared\build_2b312134\.gens\commonlib-shared\windows\x64\release\src\REX\PCH.h -Fpbuild_2b312134\.objs\commonlib-shared\windows\x64\release\gens\src\REX\cxx\PCH.h_v145.pch -Iinclude -DSPDLOG_COMPILED_LIB -DSPDLOG_USE_STD_FORMAT -DSPDLOG_WCHAR_TO_UTF8_SUPPORT /utf-8 -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\s\spdlog\v1.16.0\1053dccb2da94316b3bef3cb1db15374\include /EHsc /permissive- /bigobj /cgthreads8 /diagnostics:caret /external:W0 /fp:contract /fp:except- /guard:cf- /Zc:enumTypes /Zc:preprocessor /Zc:templateScope /wd4200 /wd4201 /wd4324 /we4715 -Fobuild_2b312134\.objs\commonlib-shared\windows\x64\release\src\REX\FModule.cpp.obj src\REX\FModule.cpp
+[0m[32;1m[ 11%]:[0m [2m[36;1m<commonlib-shared>[0m compiling.release src\REX\FTomlSettingStore.cpp[0m
+"C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\cl.exe" -c -nologo -MD -W4 -std:c++23 -YuC:\Users\runneradmin\AppData\Local\.xmake\cache\packages\2612\c\commonlib-shared\2026.11.16\source\commonlib-shared\build_2b312134\.gens\commonlib-shared\windows\x64\release\src\REX\PCH.h -FIC:\Users\runneradmin\AppData\Local\.xmake\cache\packages\2612\c\commonlib-shared\2026.11.16\source\commonlib-shared\build_2b312134\.gens\commonlib-shared\windows\x64\release\src\REX\PCH.h -Fpbuild_2b312134\.objs\commonlib-shared\windows\x64\release\gens\src\REX\cxx\PCH.h_v145.pch -Iinclude -DSPDLOG_COMPILED_LIB -DSPDLOG_USE_STD_FORMAT -DSPDLOG_WCHAR_TO_UTF8_SUPPORT /utf-8 -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\s\spdlog\v1.16.0\1053dccb2da94316b3bef3cb1db15374\include /EHsc /permissive- /bigobj /cgthreads8 /diagnostics:caret /external:W0 /fp:contract /fp:except- /guard:cf- /Zc:enumTypes /Zc:preprocessor /Zc:templateScope /wd4200 /wd4201 /wd4324 /we4715 -Fobuild_2b312134\.objs\commonlib-shared\windows\x64\release\src\REX\FTomlSettingStore.cpp.obj src\REX\FTomlSettingStore.cpp
+[0m[32;1m[ 11%]:[0m [2m[36;1m<commonlib-shared>[0m compiling.release src\REX\LOG.cpp[0m
+"C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\cl.exe" -c -nologo -MD -W4 -std:c++23 -YuC:\Users\runneradmin\AppData\Local\.xmake\cache\packages\2612\c\commonlib-shared\2026.11.16\source\commonlib-shared\build_2b312134\.gens\commonlib-shared\windows\x64\release\src\REX\PCH.h -FIC:\Users\runneradmin\AppData\Local\.xmake\cache\packages\2612\c\commonlib-shared\2026.11.16\source\commonlib-shared\build_2b312134\.gens\commonlib-shared\windows\x64\release\src\REX\PCH.h -Fpbuild_2b312134\.objs\commonlib-shared\windows\x64\release\gens\src\REX\cxx\PCH.h_v145.pch -Iinclude -DSPDLOG_COMPILED_LIB -DSPDLOG_USE_STD_FORMAT -DSPDLOG_WCHAR_TO_UTF8_SUPPORT /utf-8 -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\s\spdlog\v1.16.0\1053dccb2da94316b3bef3cb1db15374\include /EHsc /permissive- /bigobj /cgthreads8 /diagnostics:caret /external:W0 /fp:contract /fp:except- /guard:cf- /Zc:enumTypes /Zc:preprocessor /Zc:templateScope /wd4200 /wd4201 /wd4324 /we4715 -Fobuild_2b312134\.objs\commonlib-shared\windows\x64\release\src\REX\LOG.cpp.obj src\REX\LOG.cpp
+[0m[32;1m[ 11%]:[0m [2m[36;1m<commonlib-shared>[0m compiling.release src\REL\Utility.cpp[0m
+"C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\cl.exe" -c -nologo -MD -W4 -std:c++23 -YuC:\Users\runneradmin\AppData\Local\.xmake\cache\packages\2612\c\commonlib-shared\2026.11.16\source\commonlib-shared\build_2b312134\.gens\commonlib-shared\windows\x64\release\src\REX\PCH.h -FIC:\Users\runneradmin\AppData\Local\.xmake\cache\packages\2612\c\commonlib-shared\2026.11.16\source\commonlib-shared\build_2b312134\.gens\commonlib-shared\windows\x64\release\src\REX\PCH.h -Fpbuild_2b312134\.objs\commonlib-shared\windows\x64\release\gens\src\REX\cxx\PCH.h_v145.pch -Iinclude -DSPDLOG_COMPILED_LIB -DSPDLOG_USE_STD_FORMAT -DSPDLOG_WCHAR_TO_UTF8_SUPPORT /utf-8 -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\s\spdlog\v1.16.0\1053dccb2da94316b3bef3cb1db15374\include /EHsc /permissive- /bigobj /cgthreads8 /diagnostics:caret /external:W0 /fp:contract /fp:except- /guard:cf- /Zc:enumTypes /Zc:preprocessor /Zc:templateScope /wd4200 /wd4201 /wd4324 /we4715 -Fobuild_2b312134\.objs\commonlib-shared\windows\x64\release\src\REL\Utility.cpp.obj src\REL\Utility.cpp
+[0m[32;1m[ 16%]:[0m [2m[36;1m<commonlib-shared>[0m compiling.release src\REX\REX.cpp[0m
+"C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\cl.exe" -c -nologo -MD -W4 -std:c++23 -YuC:\Users\runneradmin\AppData\Local\.xmake\cache\packages\2612\c\commonlib-shared\2026.11.16\source\commonlib-shared\build_2b312134\.gens\commonlib-shared\windows\x64\release\src\REX\PCH.h -FIC:\Users\runneradmin\AppData\Local\.xmake\cache\packages\2612\c\commonlib-shared\2026.11.16\source\commonlib-shared\build_2b312134\.gens\commonlib-shared\windows\x64\release\src\REX\PCH.h -Fpbuild_2b312134\.objs\commonlib-shared\windows\x64\release\gens\src\REX\cxx\PCH.h_v145.pch -Iinclude -DSPDLOG_COMPILED_LIB -DSPDLOG_USE_STD_FORMAT -DSPDLOG_WCHAR_TO_UTF8_SUPPORT /utf-8 -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\s\spdlog\v1.16.0\1053dccb2da94316b3bef3cb1db15374\include /EHsc /permissive- /bigobj /cgthreads8 /diagnostics:caret /external:W0 /fp:contract /fp:except- /guard:cf- /Zc:enumTypes /Zc:preprocessor /Zc:templateScope /wd4200 /wd4201 /wd4324 /we4715 -Fobuild_2b312134\.objs\commonlib-shared\windows\x64\release\src\REX\REX.cpp.obj src\REX\REX.cpp
+[0m[32;1m[ 22%]:[0m [2m[36;1m<commonlib-shared>[0m compiling.release src\REX\TIniSetting.cpp[0m
+"C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\cl.exe" -c -nologo -MD -W4 -std:c++23 -YuC:\Users\runneradmin\AppData\Local\.xmake\cache\packages\2612\c\commonlib-shared\2026.11.16\source\commonlib-shared\build_2b312134\.gens\commonlib-shared\windows\x64\release\src\REX\PCH.h -FIC:\Users\runneradmin\AppData\Local\.xmake\cache\packages\2612\c\commonlib-shared\2026.11.16\source\commonlib-shared\build_2b312134\.gens\commonlib-shared\windows\x64\release\src\REX\PCH.h -Fpbuild_2b312134\.objs\commonlib-shared\windows\x64\release\gens\src\REX\cxx\PCH.h_v145.pch -Iinclude -DSPDLOG_COMPILED_LIB -DSPDLOG_USE_STD_FORMAT -DSPDLOG_WCHAR_TO_UTF8_SUPPORT /utf-8 -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\s\spdlog\v1.16.0\1053dccb2da94316b3bef3cb1db15374\include /EHsc /permissive- /bigobj /cgthreads8 /diagnostics:caret /external:W0 /fp:contract /fp:except- /guard:cf- /Zc:enumTypes /Zc:preprocessor /Zc:templateScope /wd4200 /wd4201 /wd4324 /we4715 -Fobuild_2b312134\.objs\commonlib-shared\windows\x64\release\src\REX\TIniSetting.cpp.obj src\REX\TIniSetting.cpp
+[0m[32;1m[ 27%]:[0m [2m[36;1m<commonlib-shared>[0m compiling.release src\REX\TIniSettingA.cpp[0m
+"C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\cl.exe" -c -nologo -MD -W4 -std:c++23 -YuC:\Users\runneradmin\AppData\Local\.xmake\cache\packages\2612\c\commonlib-shared\2026.11.16\source\commonlib-shared\build_2b312134\.gens\commonlib-shared\windows\x64\release\src\REX\PCH.h -FIC:\Users\runneradmin\AppData\Local\.xmake\cache\packages\2612\c\commonlib-shared\2026.11.16\source\commonlib-shared\build_2b312134\.gens\commonlib-shared\windows\x64\release\src\REX\PCH.h -Fpbuild_2b312134\.objs\commonlib-shared\windows\x64\release\gens\src\REX\cxx\PCH.h_v145.pch -Iinclude -DSPDLOG_COMPILED_LIB -DSPDLOG_USE_STD_FORMAT -DSPDLOG_WCHAR_TO_UTF8_SUPPORT /utf-8 -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\s\spdlog\v1.16.0\1053dccb2da94316b3bef3cb1db15374\include /EHsc /permissive- /bigobj /cgthreads8 /diagnostics:caret /external:W0 /fp:contract /fp:except- /guard:cf- /Zc:enumTypes /Zc:preprocessor /Zc:templateScope /wd4200 /wd4201 /wd4324 /we4715 -Fobuild_2b312134\.objs\commonlib-shared\windows\x64\release\src\REX\TIniSettingA.cpp.obj src\REX\TIniSettingA.cpp
+[0m[32;1m[ 33%]:[0m [2m[36;1m<commonlib-shared>[0m compiling.release src\REX\TJsonSetting.cpp[0m
+"C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\cl.exe" -c -nologo -MD -W4 -std:c++23 -YuC:\Users\runneradmin\AppData\Local\.xmake\cache\packages\2612\c\commonlib-shared\2026.11.16\source\commonlib-shared\build_2b312134\.gens\commonlib-shared\windows\x64\release\src\REX\PCH.h -FIC:\Users\runneradmin\AppData\Local\.xmake\cache\packages\2612\c\commonlib-shared\2026.11.16\source\commonlib-shared\build_2b312134\.gens\commonlib-shared\windows\x64\release\src\REX\PCH.h -Fpbuild_2b312134\.objs\commonlib-shared\windows\x64\release\gens\src\REX\cxx\PCH.h_v145.pch -Iinclude -DSPDLOG_COMPILED_LIB -DSPDLOG_USE_STD_FORMAT -DSPDLOG_WCHAR_TO_UTF8_SUPPORT /utf-8 -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\s\spdlog\v1.16.0\1053dccb2da94316b3bef3cb1db15374\include /EHsc /permissive- /bigobj /cgthreads8 /diagnostics:caret /external:W0 /fp:contract /fp:except- /guard:cf- /Zc:enumTypes /Zc:preprocessor /Zc:templateScope /wd4200 /wd4201 /wd4324 /we4715 -Fobuild_2b312134\.objs\commonlib-shared\windows\x64\release\src\REX\TJsonSetting.cpp.obj src\REX\TJsonSetting.cpp
+[0m[32;1m[ 39%]:[0m [2m[36;1m<commonlib-shared>[0m compiling.release src\REX\TRandom.cpp[0m
+"C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\cl.exe" -c -nologo -MD -W4 -std:c++23 -YuC:\Users\runneradmin\AppData\Local\.xmake\cache\packages\2612\c\commonlib-shared\2026.11.16\source\commonlib-shared\build_2b312134\.gens\commonlib-shared\windows\x64\release\src\REX\PCH.h -FIC:\Users\runneradmin\AppData\Local\.xmake\cache\packages\2612\c\commonlib-shared\2026.11.16\source\commonlib-shared\build_2b312134\.gens\commonlib-shared\windows\x64\release\src\REX\PCH.h -Fpbuild_2b312134\.objs\commonlib-shared\windows\x64\release\gens\src\REX\cxx\PCH.h_v145.pch -Iinclude -DSPDLOG_COMPILED_LIB -DSPDLOG_USE_STD_FORMAT -DSPDLOG_WCHAR_TO_UTF8_SUPPORT /utf-8 -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\s\spdlog\v1.16.0\1053dccb2da94316b3bef3cb1db15374\include /EHsc /permissive- /bigobj /cgthreads8 /diagnostics:caret /external:W0 /fp:contract /fp:except- /guard:cf- /Zc:enumTypes /Zc:preprocessor /Zc:templateScope /wd4200 /wd4201 /wd4324 /we4715 -Fobuild_2b312134\.objs\commonlib-shared\windows\x64\release\src\REX\TRandom.cpp.obj src\REX\TRandom.cpp
+[0m[32;1m[ 44%]:[0m [2m[36;1m<commonlib-shared>[0m compiling.release src\REX\TTomlSetting.cpp[0m
+"C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\cl.exe" -c -nologo -MD -W4 -std:c++23 -YuC:\Users\runneradmin\AppData\Local\.xmake\cache\packages\2612\c\commonlib-shared\2026.11.16\source\commonlib-shared\build_2b312134\.gens\commonlib-shared\windows\x64\release\src\REX\PCH.h -FIC:\Users\runneradmin\AppData\Local\.xmake\cache\packages\2612\c\commonlib-shared\2026.11.16\source\commonlib-shared\build_2b312134\.gens\commonlib-shared\windows\x64\release\src\REX\PCH.h -Fpbuild_2b312134\.objs\commonlib-shared\windows\x64\release\gens\src\REX\cxx\PCH.h_v145.pch -Iinclude -DSPDLOG_COMPILED_LIB -DSPDLOG_USE_STD_FORMAT -DSPDLOG_WCHAR_TO_UTF8_SUPPORT /utf-8 -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\s\spdlog\v1.16.0\1053dccb2da94316b3bef3cb1db15374\include /EHsc /permissive- /bigobj /cgthreads8 /diagnostics:caret /external:W0 /fp:contract /fp:except- /guard:cf- /Zc:enumTypes /Zc:preprocessor /Zc:templateScope /wd4200 /wd4201 /wd4324 /we4715 -Fobuild_2b312134\.objs\commonlib-shared\windows\x64\release\src\REX\TTomlSetting.cpp.obj src\REX\TTomlSetting.cpp
+[0m[32;1m[ 50%]:[0m [2m[36;1m<commonlib-shared>[0m compiling.release src\REX\W32.cpp[0m
+"C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\cl.exe" -c -nologo -MD -W4 -std:c++23 -YuC:\Users\runneradmin\AppData\Local\.xmake\cache\packages\2612\c\commonlib-shared\2026.11.16\source\commonlib-shared\build_2b312134\.gens\commonlib-shared\windows\x64\release\src\REX\PCH.h -FIC:\Users\runneradmin\AppData\Local\.xmake\cache\packages\2612\c\commonlib-shared\2026.11.16\source\commonlib-shared\build_2b312134\.gens\commonlib-shared\windows\x64\release\src\REX\PCH.h -Fpbuild_2b312134\.objs\commonlib-shared\windows\x64\release\gens\src\REX\cxx\PCH.h_v145.pch -Iinclude -DSPDLOG_COMPILED_LIB -DSPDLOG_USE_STD_FORMAT -DSPDLOG_WCHAR_TO_UTF8_SUPPORT /utf-8 -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\s\spdlog\v1.16.0\1053dccb2da94316b3bef3cb1db15374\include /EHsc /permissive- /bigobj /cgthreads8 /diagnostics:caret /external:W0 /fp:contract /fp:except- /guard:cf- /Zc:enumTypes /Zc:preprocessor /Zc:templateScope /wd4200 /wd4201 /wd4324 /we4715 -Fobuild_2b312134\.objs\commonlib-shared\windows\x64\release\src\REX\W32.cpp.obj src\REX\W32.cpp
+[0mchecking for link.exe ... [32;1mC:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX64\x64\link.exe[0m
+[0m[2mchecking for the static library archiver (ar) ... [32;1mlink.exe[0m
+[0m[32;1m[ 83%]:[0m [2m[36;1m<commonlib-shared>[0m [36;1marchiving.release commonlib-shared.lib[0m
+"C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\link.exe" -lib -nologo -machine:x64 -out:build_2b312134\windows\x64\release\commonlib-shared.lib build_2b312134\.objs\commonlib-shared\windows\x64\release\src\REL\Utility.cpp.obj build_2b312134\.objs\commonlib-shared\windows\x64\release\src\REX\FIniSettingStore.cpp.obj build_2b312134\.objs\commonlib-shared\windows\x64\release\src\REX\FJsonSettingStore.cpp.obj build_2b312134\.objs\commonlib-shared\windows\x64\release\src\REX\FModule.cpp.obj build_2b312134\.objs\commonlib-shared\windows\x64\release\src\REX\FTomlSettingStore.cpp.obj build_2b312134\.objs\commonlib-shared\windows\x64\release\src\REX\LOG.cpp.obj build_2b312134\.objs\commonlib-shared\windows\x64\release\src\REX\REX.cpp.obj build_2b312134\.objs\commonlib-shared\windows\x64\release\src\REX\TIniSetting.cpp.obj build_2b312134\.objs\commonlib-shared\windows\x64\release\src\REX\TIniSettingA.cpp.obj build_2b312134\.objs\commonlib-shared\windows\x64\release\src\REX\TJsonSetting.cpp.obj build_2b312134\.objs\commonlib-shared\windows\x64\release\src\REX\TRandom.cpp.obj build_2b312134\.objs\commonlib-shared\windows\x64\release\src\REX\TTomlSetting.cpp.obj build_2b312134\.objs\commonlib-shared\windows\x64\release\src\REX\W32.cpp.obj build_2b312134\.objs\commonlib-shared\windows\x64\release\gens\src\REX\cxx\PCH.h_v145.pch.obj
+[0mchecking for cl.exe ... [32;1mC:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX64\x64\cl.exe[0m
+[0m[2mchecking for the c compiler (cc) ... [32;1mcl.exe[0m
+
+build cache stats:
+cache directory: build_2b312134\.build_cache
+cache hit rate: 0%
+cache hit: 0
+cache hit total time: 0.000s
+cache miss: 0
+cache miss total time: 0.000s
+new cached files: 0
+remote cache hit: 0
+remote new cached files: 0
+preprocess failed: 0
+compile fallback count: 0
+compile total time: 0.000s
+
+[0m[32;1m[100%]:[0m [2m[32;1mbuild ok, spent 3.703s[0m
+C:\hostedtoolcache\windows\xmake\3.1.3\x64\xmake.exe install -y --packages=n -o C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb --diagnosis --verbose --yes
+installing commonlib-shared ..
+installing commonlib-shared to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb ..
+[0m[2m> copy build_2b312134\windows\x64\release\commonlib-shared.lib to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\lib[0m
+[0m[2m> copy include\REX\BASE.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\BASE.h[0m
+[0m[2m> copy include\REX\CAST.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\CAST.h[0m
+[0m[2m> copy include\REX\CONVERT.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\CONVERT.h[0m
+[0m[2m> copy include\REX\FIniSettingStore.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\FIniSettingStore.h[0m
+[0m[2m> copy include\REX\FJsonSettingStore.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\FJsonSettingStore.h[0m
+[0m[2m> copy include\REX\FLOAT.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\FLOAT.h[0m
+[0m[2m> copy include\REX\FMemoryMap.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\FMemoryMap.h[0m
+[0m[2m> copy include\REX\FModule.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\FModule.h[0m
+[0m[2m> copy include\REX\FModuleSection.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\FModuleSection.h[0m
+[0m[2m> copy include\REX\FSettingStore.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\FSettingStore.h[0m
+[0m[2m> copy include\REX\FTimer.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\FTimer.h[0m
+[0m[2m> copy include\REX\FTomlSettingStore.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\FTomlSettingStore.h[0m
+[0m[2m> copy include\REX\FUUID.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\FUUID.h[0m
+[0m[2m> copy include\REX\HASH.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\HASH.h[0m
+[0m[2m> copy include\REX\ISetting.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\ISetting.h[0m
+[0m[2m> copy include\REX\ISettingStore.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\ISettingStore.h[0m
+[0m[2m> copy include\REX\LOG.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\LOG.h[0m
+[0m[2m> copy include\REX\PS4\SCEPAD.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\PS4\SCEPAD.h[0m
+[0m[2m> copy include\REX\PS4.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\PS4.h[0m
+[0m[2m> copy include\REX\REX\AtomicRef.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\REX\AtomicRef.h[0m
+[0m[2m> copy include\REX\REX\CAST.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\REX\CAST.h[0m
+[0m[2m> copy include\REX\REX\CONVERT.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\REX\CONVERT.h[0m
+[0m[2m> copy include\REX\REX\Enum.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\REX\Enum.h[0m
+[0m[2m> copy include\REX\REX\EnumSet.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\REX\EnumSet.h[0m
+[0m[2m> copy include\REX\REX\HASH.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\REX\HASH.h[0m
+[0m[2m> copy include\REX\REX\INI.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\REX\INI.h[0m
+[0m[2m> copy include\REX\REX\JSON.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\REX\JSON.h[0m
+[0m[2m> copy include\REX\REX\LOG.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\REX\LOG.h[0m
+[0m[2m> copy include\REX\REX\MemoryMap.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\REX\MemoryMap.h[0m
+[0m[2m> copy include\REX\REX\ScopeExit.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\REX\ScopeExit.h[0m
+[0m[2m> copy include\REX\REX\Singleton.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\REX\Singleton.h[0m
+[0m[2m> copy include\REX\REX\StaticString.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\REX\StaticString.h[0m
+[0m[2m> copy include\REX\REX\TOML.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\REX\TOML.h[0m
+[0m[2m> copy include\REX\REX.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\REX.h[0m
+[0m[2m> copy include\REX\STRING.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\STRING.h[0m
+[0m[2m> copy include\REX\TAtomicRef.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\TAtomicRef.h[0m
+[0m[2m> copy include\REX\TEnum.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\TEnum.h[0m
+[0m[2m> copy include\REX\TEnumSet.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\TEnumSet.h[0m
+[0m[2m> copy include\REX\TIniSetting.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\TIniSetting.h[0m
+[0m[2m> copy include\REX\TIniSettingA.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\TIniSettingA.h[0m
+[0m[2m> copy include\REX\TJsonSetting.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\TJsonSetting.h[0m
+[0m[2m> copy include\REX\TRandom.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\TRandom.h[0m
+[0m[2m> copy include\REX\TScopeExit.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\TScopeExit.h[0m
+[0m[2m> copy include\REX\TSetting.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\TSetting.h[0m
+[0m[2m> copy include\REX\TSingleton.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\TSingleton.h[0m
+[0m[2m> copy include\REX\TStaticMap.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\TStaticMap.h[0m
+[0m[2m> copy include\REX\TStaticString.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\TStaticString.h[0m
+[0m[2m> copy include\REX\TTomlSetting.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\TTomlSetting.h[0m
+[0m[2m> copy include\REX\W32\ADVAPI32.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\ADVAPI32.h[0m
+[0m[2m> copy include\REX\W32\BASE.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\BASE.h[0m
+[0m[2m> copy include\REX\W32\BCRYPT.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\BCRYPT.h[0m
+[0m[2m> copy include\REX\W32\COM.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\COM.h[0m
+[0m[2m> copy include\REX\W32\COMPTR.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\COMPTR.h[0m
+[0m[2m> copy include\REX\W32\D3D.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\D3D.h[0m
+[0m[2m> copy include\REX\W32\D3D11.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\D3D11.h[0m
+[0m[2m> copy include\REX\W32\D3D11_1.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\D3D11_1.h[0m
+[0m[2m> copy include\REX\W32\D3D11_2.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\D3D11_2.h[0m
+[0m[2m> copy include\REX\W32\D3D11_3.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\D3D11_3.h[0m
+[0m[2m> copy include\REX\W32\D3D11_4.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\D3D11_4.h[0m
+[0m[2m> copy include\REX\W32\D3D12.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\D3D12.h[0m
+[0m[2m> copy include\REX\W32\D3DCOMPILER.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\D3DCOMPILER.h[0m
+[0m[2m> copy include\REX\W32\DBGHELP.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\DBGHELP.h[0m
+[0m[2m> copy include\REX\W32\DINPUT.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\DINPUT.h[0m
+[0m[2m> copy include\REX\W32\DXGI.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\DXGI.h[0m
+[0m[2m> copy include\REX\W32\DXGI_2.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\DXGI_2.h[0m
+[0m[2m> copy include\REX\W32\DXGI_3.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\DXGI_3.h[0m
+[0m[2m> copy include\REX\W32\DXGI_4.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\DXGI_4.h[0m
+[0m[2m> copy include\REX\W32\DXGI_5.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\DXGI_5.h[0m
+[0m[2m> copy include\REX\W32\DXGI_6.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\DXGI_6.h[0m
+[0m[2m> copy include\REX\W32\KERNEL32.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\KERNEL32.h[0m
+[0m[2m> copy include\REX\W32\MACRO_GUARD_BEGIN.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\MACRO_GUARD_BEGIN.h[0m
+[0m[2m> copy include\REX\W32\MACRO_GUARD_END.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\MACRO_GUARD_END.h[0m
+[0m[2m> copy include\REX\W32\NT.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\NT.h[0m
+[0m[2m> copy include\REX\W32\OLE32.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\OLE32.h[0m
+[0m[2m> copy include\REX\W32\RTTI.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\RTTI.h[0m
+[0m[2m> copy include\REX\W32\SHELL32.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\SHELL32.h[0m
+[0m[2m> copy include\REX\W32\USER32.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\USER32.h[0m
+[0m[2m> copy include\REX\W32\VERSION.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\VERSION.h[0m
+[0m[2m> copy include\REX\W32\WS2_32.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\WS2_32.h[0m
+[0m[2m> copy include\REX\W32\X3DAUDIO.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\X3DAUDIO.h[0m
+[0m[2m> copy include\REX\W32\XAPO.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\XAPO.h[0m
+[0m[2m> copy include\REX\W32\XAUDIO2.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\XAUDIO2.h[0m
+[0m[2m> copy include\REX\W32\XAUDIO2FX.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\XAUDIO2FX.h[0m
+[0m[2m> copy include\REX\W32\XINPUT.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32\XINPUT.h[0m
+[0m[2m> copy include\REX\W32.h to C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include\REX\W32.h[0m
+[0m[32;1minstall ok![0m
+finding commonlib-shared from xmake ..
+[0mchecking for xmake::commonlib-shared ... [32;1mcommonlib-shared 2026.11.16[0m
+[0m[1m{[0m 
+  [0m[31;1msysincludedirs[0m[0m[0m[0m [2m=[0m [0m[1m{[0m 
+    [0m[31m"[0m[31;1mC:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include[0m[31m"[0m, 
+  [0m[1m}[0m,
+  [0m[31;1mlinkdirs[0m[0m[0m[0m [2m=[0m [0m[1m{[0m 
+    [0m[31m"[0m[31;1mC:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\lib[0m[31m"[0m, 
+  [0m[1m}[0m,
+  [0m[31;1mstatic[0m[0m[0m[0m [2m=[0m [0m[34mtrue[0m[0m[0m,
+  [0m[31;1mlinks[0m[0m[0m[0m [2m=[0m [0m[1m{[0m 
+    [0m[31m"[0m[31;1mcommonlib-shared[0m[31m"[0m, 
+  [0m[1m}[0m,
+  [0m[31;1mversion[0m[0m[0m[0m [2m=[0m [0m[31m"[0m[31;1m2026.11.16[0m[31m"[0m,
+  [0m[31;1mlibfiles[0m[0m[0m[0m [2m=[0m [0m[1m{[0m 
+    [0m[31m"[0m[31;1mC:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\lib\commonlib-shared.lib[0m[31m"[0m, 
+  [0m[1m}[0m,
+  [0m[31;1mlicense[0m[0m[0m[0m [2m=[0m [0m[31m"[0m[31;1mGPL-3.0-or-later[0m[31m"[0m, 
+[0m[1m}[0m
+
+patching C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\lib\pkgconfig\commonlib-shared.pc ..
+[0m[33m  => [0minstall commonlib-shared 2026.11.16 .. [32;1mok[0m
+C:\ProgramData\Chocolatey\bin\aria2c.exe --no-conf=true --console-log-level=notice "--user-agent=Xmake/3.1.3+HEAD.e844abc40 (Windows;)" --async-dns=false --split=5 --max-connection-per-server=4 --min-split-size=1M --allow-overwrite=true --auto-file-renaming=false --dir=C:\Users\RUNNER~1\AppData\Local\Temp\.xmake\261215 --out=_de0bc5b30f01c20414781febe75f7df9.7z https://github.com/alandtse/CommonLibSSE-NG/releases/download/v20.1.0/commonlibsse-ng-prebuilt-v20.1.0-all-msvc.7z
+
+12/15 19:02:48 [[1;32mNOTICE[0m] Downloading 1 item(s)
+
+12/15 19:02:48 [[1;32mNOTICE[0m] CUID#7 - Redirecting to https://release-assets.githubusercontent.com/github-production-release-asset/398923224/1225765d-fe3a-49c4-af64-1de47ba11542?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T19%3A52%3A23Z&rscd=attachment%3B+filename%3Dcommonlibsse-ng-prebuilt-v20.1.0-all-msvc.7z&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T18%3A52%3A20Z&ske=2026-12-15T19%3A52%3A23Z&sks=b&skv=2018-11-09&sig=b9ULGfOY8X9Kd2mPe8bw27pBNcHIzi7xnPcrTaOovvY%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzM2MzE2OCwibmJmIjoxNzk3MzYxMzY4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.YGr-sb3XBaF8ZsqZ4YJmeXccQlFBAZxVZVbNQ9qbehw&response-content-disposition=attachment%3B%20filename%3Dcommonlibsse-ng-prebuilt-v20.1.0-all-msvc.7z&response-content-type=application%2Foctet-stream
+
+12/15 19:02:48 [[1;32mNOTICE[0m] Allocating disk space. Use --file-allocation=none to disable it. See --file-allocation option in man page for more details.
+
+12/15 19:02:49 [[1;32mNOTICE[0m] Download complete: C:/Users/RUNNER~1/AppData/Local/Temp/.xmake/261215/_de0bc5b30f01c20414781febe75f7df9.7z
+
+Download Results:
+gid   |stat|avg speed  |path/URI
+======+====+===========+=======================================================
+4f5bc5|OK  |    97MiB/s|C:/Users/RUNNER~1/AppData/Local/Temp/.xmake/261215/_de0bc5b30f01c20414781febe75f7df9.7z
+
+Status Legend:
+(OK):download completed.
+C:\ProgramData\Chocolatey\bin\aria2c.exe --no-conf=true --console-log-level=notice "--user-agent=Xmake/3.1.3+HEAD.e844abc40 (Windows;)" --async-dns=false --split=5 --max-connection-per-server=4 --min-split-size=1M --allow-overwrite=true --auto-file-renaming=false --dir=C:\Users\RUNNER~1\AppData\Local\Temp\.xmake\261215 --out=_3b1f60705476ad7ded96c165a5e4f494 https://github.com/alandtse/CommonLibSSE-NG/releases/download/v20.1.0/commonlibsse-ng-prebuilt-v20.1.0-all-msvc.7z.sha256
+
+12/15 19:02:49 [[1;32mNOTICE[0m] Downloading 1 item(s)
+
+12/15 19:02:49 [[1;32mNOTICE[0m] CUID#7 - Redirecting to https://release-assets.githubusercontent.com/github-production-release-asset/398923224/780c06ee-f97a-41c0-b6ed-5718e1303d05?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T19%3A52%3A37Z&rscd=attachment%3B+filename%3Dcommonlibsse-ng-prebuilt-v20.1.0-all-msvc.7z.sha256&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T18%3A51%3A53Z&ske=2026-12-15T19%3A52%3A37Z&sks=b&skv=2018-11-09&sig=qAxn5%2BOVGlGje1O16Z64FTFGs%2BUAuqTOsYL2bcNfdNU%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzM2MTY2OSwibmJmIjoxNzk3MzYxMzY5LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.8nBkeZw-IZA5X-juZ7rHc8UGisWX5Nboxrvknl4WQcg&response-content-disposition=attachment%3B%20filename%3Dcommonlibsse-ng-prebuilt-v20.1.0-all-msvc.7z.sha256&response-content-type=application%2Foctet-stream
+
+12/15 19:02:49 [[1;32mNOTICE[0m] Download complete: C:/Users/RUNNER~1/AppData/Local/Temp/.xmake/261215/_3b1f60705476ad7ded96c165a5e4f494
+
+Download Results:
+gid   |stat|avg speed  |path/URI
+======+====+===========+=======================================================
+1e948d|OK  |   5.9KiB/s|C:/Users/RUNNER~1/AppData/Local/Temp/.xmake/261215/_3b1f60705476ad7ded96c165a5e4f494
+
+Status Legend:
+(OK):download completed.
+C:\hostedtoolcache\windows\xmake\3.1.3\x64\winenv\bin\7z x -y C:\Users\RUNNER~1\AppData\Local\Temp\.xmake\261215\_de0bc5b30f01c20414781febe75f7df9.7z -snl- -oD:\a\SoulsCombatBalance\SoulsCombatBalance\lib\commonlibsse-ng\build\.prebuilt\v20.1.0
+
+7-Zip 24.08 (x64) : Copyright (c) 1999-2024 Igor Pavlov : 2024-08-11
+
+Scanning the drive for archives:
+1 file, 46974533 bytes (45 MiB)
+
+Extracting archive: C:\Users\RUNNER~1\AppData\Local\Temp\.xmake\261215\_de0bc5b30f01c20414781febe75f7df9.7z
+--
+Path = C:\Users\RUNNER~1\AppData\Local\Temp\.xmake\261215\_de0bc5b30f01c20414781febe75f7df9.7z
+Type = 7z
+Physical Size = 46974533
+Headers Size = 30631
+Method = LZMA2:28
+Solid = +
+Blocks = 1
+
+Everything is Ok
+
+Folders: 38
+Files: 2459
+Size:       1521495073
+Compressed: 46974533
+[0m[2mgenerating D:\a\SoulsCombatBalance\SoulsCombatBalance\lib\commonlibsse-ng\res\commonlib-plugin.rc.in to build\.gens\SoulsCombatBalance\windows\x64\releasedbg\commonlib-plugin.rc ..[0m
+  > replace COMMONLIB_PLUGIN_VERSION_MAJOR -> 1
+  > replace COMMONLIB_PLUGIN_VERSION_MINOR -> 0
+  > replace COMMONLIB_PLUGIN_VERSION_PATCH -> 0
+  > replace COMMONLIB_PROJECT_VERSION_MAJOR -> 1
+  > replace COMMONLIB_PROJECT_VERSION_MINOR -> 0
+  > replace COMMONLIB_PROJECT_VERSION_PATCH -> 0
+  > replace COMMONLIB_PLUGIN_CONTACT -> 
+  > replace COMMONLIB_PLUGIN_DESCRIPTION -> Damage multipliers by enemy type
+  > replace COMMONLIB_PLUGIN_VERSION -> 1.0.0
+  > replace COMMONLIB_PLUGIN_NAME -> SoulsCombatBalance
+  > replace COMMONLIB_PLUGIN_AUTHOR -> JuAnM1712
+  > replace COMMONLIB_PLUGIN_LICENSE -> GPL-3.0-or-later License
+  > replace COMMONLIB_PROJECT_NAME -> SoulsCombatBalance
+  > replace COMMONLIB_PROJECT_VERSION -> 1.0.0
+[0mgenerating D:\a\SoulsCombatBalance\SoulsCombatBalance\lib\commonlibsse-ng\res\commonlib-plugin.rc.in ... [32;1mok[0m
+[0m[2mgenerating D:\a\SoulsCombatBalance\SoulsCombatBalance\lib\commonlibsse-ng\res\commonlibsse-ng-plugin.cpp.in to build\.gens\SoulsCombatBalance\windows\x64\releasedbg\commonlibsse-ng-plugin.cpp ..[0m
+  > replace COMMONLIB_PLUGIN_VERSION_MAJOR -> 1
+  > replace COMMONLIB_PLUGIN_VERSION_MINOR -> 0
+  > replace COMMONLIB_PLUGIN_VERSION_PATCH -> 0
+  > replace COMMONLIB_PLUGIN_NAME -> SoulsCombatBalance
+  > replace COMMONLIB_PLUGIN_AUTHOR -> JuAnM1712
+  > replace COMMONLIB_PLUGIN_CONTACT -> 
+  > replace COMMONLIBSSE_NG_OPTION_STRUCT_COMPATIBILITY -> SKSE::StructCompatibility::Independent
+  > replace COMMONLIBSSE_NG_OPTION_RUNTIME_COMPATIBILITY -> SKSE::VersionIndependence::AddressLibrary
+[0mgenerating D:\a\SoulsCombatBalance\SoulsCombatBalance\lib\commonlibsse-ng\res\commonlibsse-ng-plugin.cpp.in ... [32;1mok[0m
+configure
+{
+    builddir = build
+    host = windows
+    commonlib_json = false
+    commonlib_toml = false
+    dotnet_sdkver = 11.0.100
+    commonlib_ini = false
+    ndk_stdcxx = true
+    dotnet = C:\Program Files\dotnet\sdk\11.0.100
+    skyrim_ae = true
+    ccache = true
+    skse_xbyak = false
+    arch = x64
+    kind = static
+    tests = false
+    plat = windows
+    skyrim_se = true
+    commonlib_random = false
+    vs = 2026
+    skyrim_vr = true
+    mode = releasedbg
+    skse_patch_safety = true
+}
+[0m[1;33;1mwarning: [33;1m.\xmake.lua:19[0m: cannot match add_files("*.cpp") in target(SoulsCombatBalance)[0m

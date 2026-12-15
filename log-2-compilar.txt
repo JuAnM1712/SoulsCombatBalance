@@ -1,0 +1,106 @@
+C:\ProgramData\Chocolatey\bin\aria2c.exe --no-conf=true --console-log-level=notice "--user-agent=Xmake/3.1.3+HEAD.e844abc40 (Windows;)" --async-dns=false --split=5 --max-connection-per-server=4 --min-split-size=1M --allow-overwrite=true --auto-file-renaming=false --dir=C:\Users\RUNNER~1\AppData\Local\Temp\.xmake\261215 --out=_67eaca814eb6a1807d7686853833f235.7z https://github.com/alandtse/CommonLibSSE-NG/releases/download/v20.1.0/commonlibsse-ng-prebuilt-v20.1.0-all-msvc.7z
+
+12/15 19:02:55 [[1;32mNOTICE[0m] Downloading 1 item(s)
+
+12/15 19:02:55 [[1;32mNOTICE[0m] CUID#7 - Redirecting to https://release-assets.githubusercontent.com/github-production-release-asset/398923224/1225765d-fe3a-49c4-af64-1de47ba11542?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T19%3A52%3A23Z&rscd=attachment%3B+filename%3Dcommonlibsse-ng-prebuilt-v20.1.0-all-msvc.7z&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T18%3A52%3A20Z&ske=2026-12-15T19%3A52%3A23Z&sks=b&skv=2018-11-09&sig=b9ULGfOY8X9Kd2mPe8bw27pBNcHIzi7xnPcrTaOovvY%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzM2MzE2OCwibmJmIjoxNzk3MzYxMzY4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.YGr-sb3XBaF8ZsqZ4YJmeXccQlFBAZxVZVbNQ9qbehw&response-content-disposition=attachment%3B%20filename%3Dcommonlibsse-ng-prebuilt-v20.1.0-all-msvc.7z&response-content-type=application%2Foctet-stream
+
+12/15 19:02:55 [[1;32mNOTICE[0m] Allocating disk space. Use --file-allocation=none to disable it. See --file-allocation option in man page for more details.
+
+12/15 19:02:55 [[1;32mNOTICE[0m] CUID#9 - Redirecting to https://release-assets.githubusercontent.com/github-production-release-asset/398923224/1225765d-fe3a-49c4-af64-1de47ba11542?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T19%3A48%3A18Z&rscd=attachment%3B+filename%3Dcommonlibsse-ng-prebuilt-v20.1.0-all-msvc.7z&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T18%3A48%3A08Z&ske=2026-12-15T19%3A48%3A18Z&sks=b&skv=2018-11-09&sig=XZSce6U0TR%2F6nTQ7lxT7ChlfqVxogxXMwo8NEHYLiAc%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzM2MzE2OSwibmJmIjoxNzk3MzYxMzY5LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.3vrbBntJyqCxIfyeMrmGfmlFDRWC4U0H1GNExRb7rwQ&response-content-disposition=attachment%3B%20filename%3Dcommonlibsse-ng-prebuilt-v20.1.0-all-msvc.7z&response-content-type=application%2Foctet-stream
+
+12/15 19:02:56 [[1;32mNOTICE[0m] CUID#10 - Redirecting to https://release-assets.githubusercontent.com/github-production-release-asset/398923224/1225765d-fe3a-49c4-af64-1de47ba11542?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T19%3A48%3A18Z&rscd=attachment%3B+filename%3Dcommonlibsse-ng-prebuilt-v20.1.0-all-msvc.7z&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T18%3A48%3A08Z&ske=2026-12-15T19%3A48%3A18Z&sks=b&skv=2018-11-09&sig=XZSce6U0TR%2F6nTQ7lxT7ChlfqVxogxXMwo8NEHYLiAc%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzM2MzE2OSwibmJmIjoxNzk3MzYxMzY5LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.3vrbBntJyqCxIfyeMrmGfmlFDRWC4U0H1GNExRb7rwQ&response-content-disposition=attachment%3B%20filename%3Dcommonlibsse-ng-prebuilt-v20.1.0-all-msvc.7z&response-content-type=application%2Foctet-stream
+
+12/15 19:02:56 [[1;32mNOTICE[0m] CUID#11 - Redirecting to https://release-assets.githubusercontent.com/github-production-release-asset/398923224/1225765d-fe3a-49c4-af64-1de47ba11542?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T19%3A48%3A18Z&rscd=attachment%3B+filename%3Dcommonlibsse-ng-prebuilt-v20.1.0-all-msvc.7z&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T18%3A48%3A08Z&ske=2026-12-15T19%3A48%3A18Z&sks=b&skv=2018-11-09&sig=XZSce6U0TR%2F6nTQ7lxT7ChlfqVxogxXMwo8NEHYLiAc%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzM2MzE2OSwibmJmIjoxNzk3MzYxMzY5LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.3vrbBntJyqCxIfyeMrmGfmlFDRWC4U0H1GNExRb7rwQ&response-content-disposition=attachment%3B%20filename%3Dcommonlibsse-ng-prebuilt-v20.1.0-all-msvc.7z&response-content-type=application%2Foctet-stream
+
+12/15 19:02:56 [[1;32mNOTICE[0m] Download complete: C:/Users/RUNNER~1/AppData/Local/Temp/.xmake/261215/_67eaca814eb6a1807d7686853833f235.7z
+
+Download Results:
+gid   |stat|avg speed  |path/URI
+======+====+===========+=======================================================
+bae34c|OK  |    81MiB/s|C:/Users/RUNNER~1/AppData/Local/Temp/.xmake/261215/_67eaca814eb6a1807d7686853833f235.7z
+
+Status Legend:
+(OK):download completed.
+C:\ProgramData\Chocolatey\bin\aria2c.exe --no-conf=true --console-log-level=notice "--user-agent=Xmake/3.1.3+HEAD.e844abc40 (Windows;)" --async-dns=false --split=5 --max-connection-per-server=4 --min-split-size=1M --allow-overwrite=true --auto-file-renaming=false --dir=C:\Users\RUNNER~1\AppData\Local\Temp\.xmake\261215 --out=_3b432ea762d8bc93f2b700beca46d526 https://github.com/alandtse/CommonLibSSE-NG/releases/download/v20.1.0/commonlibsse-ng-prebuilt-v20.1.0-all-msvc.7z.sha256
+
+12/15 19:02:56 [[1;32mNOTICE[0m] Downloading 1 item(s)
+
+12/15 19:02:56 [[1;32mNOTICE[0m] CUID#7 - Redirecting to https://release-assets.githubusercontent.com/github-production-release-asset/398923224/780c06ee-f97a-41c0-b6ed-5718e1303d05?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T19%3A52%3A12Z&rscd=attachment%3B+filename%3Dcommonlibsse-ng-prebuilt-v20.1.0-all-msvc.7z.sha256&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T18%3A51%3A54Z&ske=2026-12-15T19%3A52%3A12Z&sks=b&skv=2018-11-09&sig=ZgZjVy%2B%2BLBYgvhcFImiy1HoKZCbN7VoBCxKAyljd6sY%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzM2MTY3NiwibmJmIjoxNzk3MzYxMzc2LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.RPznT0YiJviMFVtKstS-9B_4O0jWFO9kEYKLx6MO230&response-content-disposition=attachment%3B%20filename%3Dcommonlibsse-ng-prebuilt-v20.1.0-all-msvc.7z.sha256&response-content-type=application%2Foctet-stream
+
+12/15 19:02:56 [[1;32mNOTICE[0m] Download complete: C:/Users/RUNNER~1/AppData/Local/Temp/.xmake/261215/_3b432ea762d8bc93f2b700beca46d526
+
+Download Results:
+gid   |stat|avg speed  |path/URI
+======+====+===========+=======================================================
+c2d5fb|OK  |    11KiB/s|C:/Users/RUNNER~1/AppData/Local/Temp/.xmake/261215/_3b432ea762d8bc93f2b700beca46d526
+
+Status Legend:
+(OK):download completed.
+C:\hostedtoolcache\windows\xmake\3.1.3\x64\winenv\bin\7z x -y C:\Users\RUNNER~1\AppData\Local\Temp\.xmake\261215\_67eaca814eb6a1807d7686853833f235.7z -snl- -oD:\a\SoulsCombatBalance\SoulsCombatBalance\lib\commonlibsse-ng\build\.prebuilt\v20.1.0
+
+7-Zip 24.08 (x64) : Copyright (c) 1999-2024 Igor Pavlov : 2024-08-11
+
+Scanning the drive for archives:
+1 file, 46974533 bytes (45 MiB)
+
+Extracting archive: C:\Users\RUNNER~1\AppData\Local\Temp\.xmake\261215\_67eaca814eb6a1807d7686853833f235.7z
+--
+Path = C:\Users\RUNNER~1\AppData\Local\Temp\.xmake\261215\_67eaca814eb6a1807d7686853833f235.7z
+Type = 7z
+Physical Size = 46974533
+Headers Size = 30631
+Method = LZMA2:28
+Solid = +
+Blocks = 1
+
+Everything is Ok
+
+Folders: 38
+Files: 2459
+Size:       1521495073
+Compressed: 46974533
+[0m[2mchecking for flags (-FS -Fd) ... [32;1mok[0m
+[0m[2m> cl.exe "-FS" "-FdC:\Users\RUNNER~1\AppData\Local\Temp\.xmake\261215\_dd3f8e02048b0c850c30c862cdf5b152.pdb" "-nologo"[0m
+[0m[2mchecking for flags (-O2) ... [32;1mok[0m
+[0m[2m> cl.exe "-O2" "-nologo"[0m
+[0m[2mchecking for flags (-std:c++23) ... [32;1mok[0m
+[0m[2m> cl.exe "-std:c++23" "-nologo"[0m
+[0m[2mchecking for flags (/EHsc) ... [32;1mok[0m
+[0m[2m> cl.exe "/EHsc" "-nologo"[0m
+[0m[2mchecking for flags (/permissive-) ... [32;1mok[0m
+[0m[2m> cl.exe "/permissive-" "-nologo"[0m
+[0m[2mchecking for flags (/Zc:preprocessor) ... [32;1mok[0m
+[0m[2m> cl.exe "/Zc:preprocessor" "-nologo"[0m
+[0m[2mchecking for flags (-DNDEBUG) ... [32;1mok[0m
+[0m[2m> cl.exe "-DNDEBUG" "-nologo"[0m
+[0m[32;1m[ 31%]:[0m [2m[36;1m<SoulsCombatBalance>[0m compiling.releasedbg build\.gens\SoulsCombatBalance\windows\x64\releasedbg\pch.h[0m
+"C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\cl.exe" -c -Yc -nologo -MD -Zi -FS -Fdbuild\windows\x64\releasedbg\compile.SoulsCombatBalance.pdb -W4 -O2 -std:c++23 -FID:\a\SoulsCombatBalance\SoulsCombatBalance\build\.gens\SoulsCombatBalance\windows\x64\releasedbg\pch.h -Isrc -ID:\a\SoulsCombatBalance\SoulsCombatBalance\lib\commonlibsse-ng\extern\openvr\headers -Ilib\commonlibsse-ng\include -DHAS_SKYRIM_MULTI_TARGETING=1 -DENABLE_SKYRIM_SE=1 -DENABLE_SKYRIM_AE=1 -DENABLE_SKYRIM_VR=1 -DSKSE_SUPPORT_PATCH_SAFETY=1 -DSPDLOG_COMPILED_LIB -DSPDLOG_USE_STD_FORMAT -DSPDLOG_WCHAR_TO_UTF8_SUPPORT -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\d\directxmath\2024.02\b43cee1705a040bdb171c586b0ad9685\include\directxmath -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\d\directxtk\24.2.0\f6fb9eaf439246fdb823f48a8816ec0c\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\s\spdlog\v1.16.0\1053dccb2da94316b3bef3cb1db15374\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\r\rapidcsv\v8.92\3ea9c5686c084d99b7090d143af1b725\include /EHsc /permissive- /Zc:preprocessor -DNDEBUG -TP -Fpbuild\.objs\SoulsCombatBalance\windows\x64\releasedbg\gens\.\cxx\pch.h_v145.pch -Fobuild\.objs\SoulsCombatBalance\windows\x64\releasedbg\gens\.\cxx\pch.h_v145.pch.obj build\.gens\SoulsCombatBalance\windows\x64\releasedbg\pch.h
+[0m[1;31;1merror: [0m@programdir\core\main.lua:314: @programdir\actions\build\main.lua:162: @programdir\modules\async\runjobs.lua:285: @programdir\modules\private\action\build\object.lua:96: @programdir\modules\core\tools\cl.lua:819: pch.h
+D:\a\SoulsCombatBalance\SoulsCombatBalance\build\.gens\SoulsCombatBalance\windows\x64\releasedbg\pch.h(3): fatal error C1083: Cannot open include file: 'D:/a/SoulsCombatBalance/SoulsCombatBalance/pch.h': No such file or directory
+
+stack traceback:
+    [C]: in function 'error'
+    [@programdir\core\base\os.lua:1204]:
+    [@programdir\modules\core\tools\cl.lua:819]: in function 'catch'
+    [@programdir\core\sandbox\modules\try.lua:123]: in function 'try'
+    [@programdir\modules\core\tools\cl.lua:759]:
+    [C]: in function 'xpcall'
+    [@programdir\core\base\utils.lua:299]:
+    [@programdir\core\tool\compiler.lua:300]: in function 'compile'
+    [@programdir\modules\private\action\build\object.lua:96]: in function 'script'
+    [@programdir\modules\private\action\build\object.lua:127]: in function 'build_object'
+    [@programdir\modules\private\action\build\object.lua:169]: in function 'job_func'
+    [@programdir\modules\async\runjobs.lua:487]:
+    [C]: in function 'xpcall'
+    [@programdir\core\base\utils.lua:299]: in function 'trycall'
+    [@programdir\core\sandbox\modules\try.lua:117]: in function 'try'
+    [@programdir\modules\async\runjobs.lua:456]: in function 'cotask'
+    [@programdir\core\base\scheduler.lua:539]:
+
+stack traceback:
+	[C]: in global 'error'
+	@programdir\core\base\os.lua:1204: in function 'os.raiselevel'
+	(...tail calls...)
+	@programdir\core\main.lua:314: in upvalue 'cotask'
+	@programdir\core\base\scheduler.lua:539: in function <@programdir\core\base\scheduler.lua:532>[0m
+[0m[1;33;1mwarning: [33;1m.\xmake.lua:19[0m: cannot match add_files("*.cpp") in target(SoulsCombatBalance)[0m
