@@ -547,10 +547,9 @@ namespace
     {
         static void Thunk(RE::Actor* a_this, RE::Actor* a_attacker, float a_damage)
         {
-            func(a_this, a_attacker, a_damage);  // the original always gets the original damage
-
             if (!g_cfg.enabled || !a_this || a_damage >= 0.0f) {
-                return;  // a_damage is negative when health is lost
+                func(a_this, a_attacker, a_damage);  // a_damage is negative when health is lost
+                return;
             }
 
             if (a_attacker && a_attacker != a_this) {
@@ -558,11 +557,39 @@ namespace
                 const float     mult = cat ? cat->incoming : g_cfg.defaultIncoming;
                 const float     ratio = mult / g_cfg.baseIncoming;
                 const float     delta = a_damage * (ratio - 1.0f);  // negative = extra damage, positive = give back
-                RecordHit("hit by", g_lastIncoming, a_attacker, cat, a_damage, ratio, delta);
-                if (std::fabs(delta) >= 0.01f) {
-                    QueueHealthAdjust(a_this->GetHandle(), delta);
+
+                // v1.3 lethal guard: the game takes the RAW damage first and the give-back came later, so a hit
+                // whose raw damage is >= current health killed the player even when the final damage (after the
+                // multiplier) would not. In that case, give the difference back BEFORE the hit lands.
+                float given = 0.0f;
+                if (delta > 0.0f) {
+                    auto*       avo = a_this->AsActorValueOwner();
+                    const float hpBefore = avo->GetActorValue(RE::ActorValue::kHealth);
+                    const bool  rawWouldKill = hpBefore > 0.0f && hpBefore + a_damage <= 0.0f;
+                    const bool  finalSurvives = hpBefore + a_damage * ratio > 0.0f;
+                    if (rawWouldKill && finalSurvives) {
+                        avo->RestoreActorValue(RE::ActorValue::kHealth, delta);
+                        const float hpAfter = avo->GetActorValue(RE::ActorValue::kHealth);
+                        given = std::clamp(hpAfter - hpBefore, 0.0f, delta);
+                        if (g_cfg.debugLog) {
+                            spdlog::info("lethal guard: health {:.2f} -> {:.2f} before the hit (wanted +{:.2f}, got +{:.2f})",
+                                hpBefore, hpAfter, delta, given);
+                        }
+                    }
                 }
-            } else if (g_cfg.debugLog && std::fabs(a_damage) >= 0.05f) {
+
+                func(a_this, a_attacker, a_damage);  // the original always gets the original damage
+
+                RecordHit("hit by", g_lastIncoming, a_attacker, cat, a_damage, ratio, delta);
+                const float remaining = delta - given;  // what the guard did not already give back
+                if (std::fabs(remaining) >= 0.01f) {
+                    QueueHealthAdjust(a_this->GetHandle(), remaining);
+                }
+                return;
+            }
+
+            func(a_this, a_attacker, a_damage);  // the original always gets the original damage
+            if (g_cfg.debugLog && std::fabs(a_damage) >= 0.05f) {
                 spdlog::info("damage with NO attacker ({}): {:.2f} (base multiplier only)",
                     a_attacker ? "attacker is the player" : "attacker is null", a_damage);
             }
