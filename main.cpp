@@ -72,17 +72,17 @@ namespace
     {
         bool  enabled = true;
         bool  debugLog = false;
-        float baseIncoming = 2.0f;      // damage with no attacker (traps, falls, environment)
-        float outgoing = 0.75f;         // damage the player deals (categories with no fOutgoingMult)
-        float defaultIncoming = 1.5f;   // attackers that match no category
+        float baseIncoming = 1.0f;      // damage with no attacker (traps, falls, environment)
+        float outgoing = 1.0f;          // damage the player deals (categories with no fOutgoingMult)
+        float defaultIncoming = 2.0f;   // attackers that match no category
         std::vector<Category> categories;
     };
 
     Config g_cfg;
 
     // Values actually written to the game settings (the smallest multiplier in use, see the header).
-    float g_gameIncoming = 2.0f;
-    float g_gameOutgoing = 0.75f;
+    float g_gameIncoming = 1.0f;
+    float g_gameOutgoing = 1.0f;
 
     void SetupLog()
     {
@@ -169,9 +169,10 @@ namespace
             g_cfg.categories.push_back(std::move(c));
         };
         add("Dragon", { "ActorTypeDragon" }, {}, 2.0f);
-        add("Large", { "ActorTypeGiant", "ActorTypeTroll" }, {}, 2.0f);
-        add("Werebeasts", {}, { "werewolf", "werebear" }, 2.0f);
+        add("Large", { "ActorTypeGiant", "ActorTypeTroll" }, {}, 2.25f);
+        add("Werebeasts", {}, { "werewolf", "werebear" }, 2.25f);
         add("LargeBeasts", {}, { "bear", "cave bear", "snow bear", "sabre cat", "snowy sabre cat" }, 1.75f);
+        add("Spriggans", {}, { "spriggan", "spriggan matron", "spriggan earth mother", "burnt spriggan" }, 2.0f);
         add("DaedraAndAutomata", { "ActorTypeDaedra", "ActorTypeDwarven" }, {}, 2.5f);
         add("Humanoid", { "ActorTypeNPC", "ActorTypeUndead" }, {}, 2.75f);
         add("Animal", { "ActorTypeAnimal" }, {}, 1.5f);
@@ -195,11 +196,11 @@ namespace
                "; Damage the player RECEIVES with NO attacker (traps, falls, environment).\n"
                "; Attacks that have an attacker (weapons, arrows, spells, dragon breath) use the categories below.\n"
                "; (The game setting fDiffMultHPToPCN is set to the smallest of all values; the mod adds the rest.)\n"
-               "fBaseIncomingMult=2.0\n"
+               "fBaseIncomingMult=1.0\n"
                "; Damage the player DEALS (including spells) to enemies whose category has no fOutgoingMult.\n"
-               "fOutgoingMult=0.75\n"
+               "fOutgoingMult=1.0\n"
                "; Final multiplier for attackers that match no category below\n"
-               "fDefaultIncomingMult=1.5\n"
+               "fDefaultIncomingMult=2.0\n"
                "\n"
                "; Categories are checked from top to bottom; the first one that matches wins.\n"
                "; A category matches an actor if ANY of these is true:\n"
