@@ -517,14 +517,17 @@ namespace
     // The game applies the health loss by itself: changing the damage passed to HandleHealthDamage has no
     // effect on the real health (confirmed with the debug log). So the hooks let the original run untouched
     // and then add/remove the DIFFERENCE directly on the actor's health.
-    void QueueHealthAdjust(RE::ActorHandle a_handle, float a_delta)
+    // a_expectedHp (optional, > 0): the health the hit should leave AFTER the multiplier. Used only as a safety
+    // net: if the raw damage dropped health to <= 0 but the actor is not dead yet and should have survived,
+    // health is put back to that value.
+    void QueueHealthAdjust(RE::ActorHandle a_handle, float a_delta, float a_expectedHp = -1.0f)
     {
         auto* tasks = SKSE::GetTaskInterface();
         if (!tasks) {
             return;
         }
         // runs on the game's main thread, after the current hit was processed
-        tasks->AddTask([a_handle, a_delta]() {
+        tasks->AddTask([a_handle, a_delta, a_expectedHp]() {
             auto actor = a_handle.get();
             if (!actor) {
                 return;
@@ -532,6 +535,12 @@ namespace
             auto*       avo = actor->AsActorValueOwner();
             const float hpBefore = avo->GetActorValue(RE::ActorValue::kHealth);
             if (hpBefore <= 0.0f) {
+                if (a_expectedHp > 0.0f && !actor->IsDead()) {
+                    avo->RestoreActorValue(RE::ActorValue::kHealth, a_expectedHp - hpBefore);
+                    if (g_cfg.debugLog) {
+                        spdlog::info("safety net: health was {:.2f} after the hit, put back to {:.2f}", hpBefore, a_expectedHp);
+                    }
+                }
                 return;  // already dead: never bring anybody back
             }
             if (a_delta < 0.0f) {
@@ -561,13 +570,14 @@ namespace
                 // v1.3 lethal guard: the game takes the RAW damage first and the give-back came later, so a hit
                 // whose raw damage is >= current health killed the player even when the final damage (after the
                 // multiplier) would not. In that case, give the difference back BEFORE the hit lands.
-                float given = 0.0f;
-                if (delta > 0.0f) {
-                    auto*       avo = a_this->AsActorValueOwner();
-                    const float hpBefore = avo->GetActorValue(RE::ActorValue::kHealth);
-                    const bool  rawWouldKill = hpBefore > 0.0f && hpBefore + a_damage <= 0.0f;
-                    const bool  finalSurvives = hpBefore + a_damage * ratio > 0.0f;
-                    if (rawWouldKill && finalSurvives) {
+                float       given = 0.0f;
+                auto*       avo = a_this->AsActorValueOwner();
+                const float hpBefore = avo->GetActorValue(RE::ActorValue::kHealth);
+                const float expectedHp = hpBefore + a_damage * ratio;  // health the hit should leave
+                {
+                    const bool rawWouldKill = hpBefore > 0.0f && hpBefore + a_damage <= 0.0f;
+                    const bool finalSurvives = expectedHp > 0.0f;
+                    if (delta > 0.0f && rawWouldKill && finalSurvives) {
                         avo->RestoreActorValue(RE::ActorValue::kHealth, delta);
                         const float hpAfter = avo->GetActorValue(RE::ActorValue::kHealth);
                         given = std::clamp(hpAfter - hpBefore, 0.0f, delta);
@@ -583,7 +593,7 @@ namespace
                 RecordHit("hit by", g_lastIncoming, a_attacker, cat, a_damage, ratio, delta);
                 const float remaining = delta - given;  // what the guard did not already give back
                 if (std::fabs(remaining) >= 0.01f) {
-                    QueueHealthAdjust(a_this->GetHandle(), remaining);
+                    QueueHealthAdjust(a_this->GetHandle(), remaining, expectedHp);
                 }
                 return;
             }
