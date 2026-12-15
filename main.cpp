@@ -588,7 +588,16 @@ namespace
                     }
                 }
 
+                const float hpAtCall = g_cfg.debugLog ? avo->GetActorValue(RE::ActorValue::kHealth) : 0.0f;
+
                 func(a_this, a_attacker, a_damage);  // the original always gets the original damage
+
+                if (g_cfg.debugLog) {
+                    spdlog::info("hit trace: health {:.2f} before the game's hit -> {:.2f} after (raw {:.2f}, expected {:.2f}, "
+                                 "guard gave {:.2f}, health before guard {:.2f}, dead={})",
+                        hpAtCall, avo->GetActorValue(RE::ActorValue::kHealth), a_damage, expectedHp, given, hpBefore,
+                        a_this->IsDead());
+                }
 
                 RecordHit("hit by", g_lastIncoming, a_attacker, cat, a_damage, ratio, delta);
                 const float remaining = delta - given;  // what the guard did not already give back
