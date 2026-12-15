@@ -18,9 +18,10 @@
 // header (MIT). See THIRD_PARTY_NOTICES.txt.
 //
 // How it works (made for the Adept / normal difficulty):
-//  1) HandleHealthDamage runs AFTER the game already took the health (changing its damage argument has no
-//     effect, and a raw hit that drops health to 0 kills before any give-back can happen). So the mod NEVER
-//     gives damage back: the game's difficulty settings are set to the SMALLEST multiplier in use, and the
+//  1) Changing the damage argument of HandleHealthDamage has no effect, so the game always takes the RAW
+//     hit (with fDiffMultHPToPCN). A give-back after the hit comes too late when the raw hit already took
+//     health to 0, and a give-back before the hit is capped at max health. So the mod NEVER gives damage back:
+//     the game's difficulty settings are set to the SMALLEST multiplier in use, and the
 //     hooks only ADD the missing extra damage on top:
 //       fDiffMultHPToPCN = min(BaseIncoming, DefaultIncoming, every category fIncomingMult)
 //       fDiffMultHPByPCN = min(OutgoingMult, every category fOutgoingMult)
@@ -520,8 +521,8 @@ namespace
     // The game applies the health loss by itself: changing the damage passed to HandleHealthDamage has no
     // effect on the real health (confirmed with the debug log). So the hooks let the original run untouched
     // and then deal the EXTRA damage directly on the actor's health. a_extra is always >= 0: the game
-    // settings hold the smallest multiplier, so nothing is ever given back (a give-back comes too late
-    // when the raw hit already took health to 0).
+    // settings hold the smallest multiplier, so nothing is ever given back (a give-back can come too late
+    // when the raw hit takes health to 0, and is capped at max health).
     void QueueExtraDamage(RE::ActorHandle a_handle, float a_extra)
     {
         auto* tasks = SKSE::GetTaskInterface();
@@ -560,7 +561,7 @@ namespace
             const Category* cat = hasAttacker ? Classify(a_attacker) : nullptr;
             const float wanted = hasAttacker ? (cat ? cat->incoming : g_cfg.defaultIncoming) : g_cfg.baseIncoming;
             const float ratio = wanted / g_gameIncoming;
-            const float extra = std::max(0.0f, -a_damage * (ratio - 1.0f));
+            const float extra = (std::max)(0.0f, -a_damage * (ratio - 1.0f));
 
             if (hasAttacker) {
                 RecordHit("hit by", g_lastIncoming, a_attacker, cat, a_damage, ratio, extra);
@@ -600,7 +601,7 @@ namespace
             const bool      perType = cat && cat->outgoing >= 0.0f;
             const float     wanted = perType ? cat->outgoing : g_cfg.outgoing;
             const float     ratio = wanted / g_gameOutgoing;  // >= 1: the game setting holds the smallest value
-            const float     extra = std::max(0.0f, -a_damage * (ratio - 1.0f));
+            const float     extra = (std::max)(0.0f, -a_damage * (ratio - 1.0f));
             if (perType || extra >= 0.01f) {
                 RecordHit("you hit", g_lastOutgoing, a_this, cat, a_damage, ratio, extra);
             }
@@ -642,16 +643,16 @@ namespace
     // The game settings get the SMALLEST multiplier in use, so the hooks only ever add damage.
     void ApplyGameSettings(bool a_warnIfChanged)
     {
-        float in = std::min(g_cfg.baseIncoming, g_cfg.defaultIncoming);
+        float in = (std::min)(g_cfg.baseIncoming, g_cfg.defaultIncoming);
         float out = g_cfg.outgoing;
         for (const auto& c : g_cfg.categories) {
-            in = std::min(in, c.incoming);
+            in = (std::min)(in, c.incoming);
             if (c.outgoing >= 0.0f) {
-                out = std::min(out, c.outgoing);
+                out = (std::min)(out, c.outgoing);
             }
         }
-        g_gameIncoming = std::max(in, 0.01f);
-        g_gameOutgoing = std::max(out, 0.01f);
+        g_gameIncoming = (std::max)(in, 0.01f);
+        g_gameOutgoing = (std::max)(out, 0.01f);
         SetGameSetting("fDiffMultHPToPCN", g_gameIncoming, a_warnIfChanged);
         SetGameSetting("fDiffMultHPByPCN", g_gameOutgoing, a_warnIfChanged);
     }
