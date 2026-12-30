@@ -519,6 +519,19 @@ namespace
             race && race->GetName() ? race->GetName() : "?", RaceKey(race), a_damage, a_ratio, a_extra, extra);
     }
 
+    // True while the mod itself is dealing the extra damage. DamageActorValue can call HandleHealthDamage
+    // again (with no attacker); without this guard the extra damage would be treated as a new hit and
+    // generate more extra damage, over and over, until the player dies.
+    thread_local bool t_dealingExtra = false;
+
+    struct ExtraDamageGuard
+    {
+        ExtraDamageGuard() { t_dealingExtra = true; }
+        ~ExtraDamageGuard() { t_dealingExtra = false; }
+        ExtraDamageGuard(const ExtraDamageGuard&) = delete;
+        ExtraDamageGuard& operator=(const ExtraDamageGuard&) = delete;
+    };
+
     // The game applies the health loss by itself: changing the damage passed to HandleHealthDamage has no
     // effect on the real health (confirmed with the debug log). So the hooks let the original run untouched
     // and then deal the EXTRA damage directly on the actor's health. a_extra is always >= 0: the game
@@ -540,6 +553,7 @@ namespace
             if (avo->GetActorValue(RE::ActorValue::kHealth) <= 0.0f) {
                 return;
             }
+            const ExtraDamageGuard guard;  // the hooks ignore this damage
             avo->DamageActorValue(RE::ActorValue::kHealth, a_extra);
         });
     }
@@ -549,7 +563,7 @@ namespace
     {
         static void Thunk(RE::Actor* a_this, RE::Actor* a_attacker, float a_damage)
         {
-            if (!g_cfg.enabled || !a_this || a_damage >= 0.0f) {
+            if (t_dealingExtra || !g_cfg.enabled || !a_this || a_damage >= 0.0f) {
                 func(a_this, a_attacker, a_damage);  // a_damage is negative when health is lost
                 return;
             }
@@ -592,7 +606,7 @@ namespace
         {
             func(a_this, a_attacker, a_damage);
 
-            if (!g_cfg.enabled || !a_this || !a_attacker || a_damage >= 0.0f) {
+            if (t_dealingExtra || !g_cfg.enabled || !a_this || !a_attacker || a_damage >= 0.0f) {
                 return;
             }
             if (!a_attacker->IsPlayerRef() || a_this == a_attacker) {
